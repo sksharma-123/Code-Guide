@@ -1,0 +1,222 @@
+# Kiro Implementation Prompt — Saarathi App
+
+You are implementing **Saarathi**, a new private AI team app for Saurav Kumar on the client VDI. Saarathi connects to Saurav's existing Angular + Node app, whose Node backend calls kiro-cli per request.
+
+Read this entire prompt before writing code. Follow it phase by phase. Do not silently change approved decisions. If codebase reality conflicts with this prompt, stop, explain the conflict with evidence and options, and wait for Saurav's decision.
+
+---
+
+## 1. First task: discovery only
+
+Before implementation, inspect the existing codebase and report:
+
+1. Existing Angular/Node structure and patterns.
+2. How kiro-cli is invoked, whether streaming is supported, whether warm/session reuse is possible, and current latency baseline.
+3. How current Saathi and Sakshi are implemented: prompts, tools, context, MIM Expert integration, state, and execution flow.
+4. Reusable APIs/services for MIM Expert, DB workbench, web IDE, Code Impact Analyzer, Code Review, project management, Learn MIM, My Shelf, API Explorer, Test Studio, GitLab, Jenkins, Sonar, Snyk, OpenShift, Harbor, and database.
+5. Existing storage, auth/session, secrets handling, logging, and audit patterns.
+6. How Saathi/Sakshi behavior can be cloned into Saarathi without modifying current team behavior.
+7. Voice/STT/TTS options available on the client VDI.
+8. VDI capacity constraints and safe global concurrency.
+9. Conflict risks for parallel instances: files, branches, worktrees, environments, DB objects, deployment targets.
+10. Rollback possibilities for code, config, deployment, and DB changes.
+
+Then present an implementation plan mapped to actual files/modules, phase by phase, with risks and open questions. **Wait for Saurav's approval before coding.**
+
+---
+
+## 2. Non-negotiable decisions
+
+- App name: **Saarathi**.
+- Only for Saurav, on client VDI.
+- Saarathi is Saurav's personal assistant. Saurav talks only to Saarathi by chat + voice.
+- Saarathi must respond **very quickly**: instant acknowledgement, streaming reply, fast lane for local/status/settings/approval answers, background team execution, priority for Saurav's chat/voice, latency measurement.
+- Team: Saathi, Sakshi, Rachna, Prahari, Dhruv, Smriti, Anvesh.
+- Saarathi contains new cloned Saathi and Sakshi for Saurav only.
+- Current Saathi/Sakshi in existing app, used by multiple team members, stay untouched.
+- Existing app remains stable team platform. Saarathi is private command layer connected to it.
+- No separate Reviewer/DevOps/Security/DB agent. Saathi handles all technical responsibilities.
+- MIM Expert is internal to Saathi, not a separate member.
+- Saarathi may create multiple instances of any member only when existing instance is busy.
+- Maximum 3 instances per member, plus a measured global concurrency limit.
+- Dashboard must show instance counts, who is working on what, status, progress, history, approvals, incidents, latency, and usage.
+- Saarathi auto-approves low-risk work. Saurav approves big things.
+- Git push is **not** an approval gate. Saarathi pushes smartly on its own.
+- Deploy requires Saurav approval.
+- Proactive problems: full auto-fix including push, deploy waits for Saurav.
+- Personalize Settings language options: English, Hinglish, Hindi, Match me.
+- Internal Saarathi-to-team communication: English only.
+- Saarathi/Smriti continuously analyze chats to learn Saurav's working style, preferences, corrections, and patterns.
+- Rachna works only when Saurav explicitly asks for simulation, document, or visualisation. Never auto-assign Rachna.
+- Anvesh is read-only investigator for deep investigations only. Saathi verifies evidence and decides.
+- Prahari is lightweight non-AI watchers plus Saarathi triage, not a chatty AI agent.
+- Dhruv owns OpenShift temp environments, Harbor configuration, repeated deployments, health checks, diagnosis, rollback preparation, and cleanup.
+- Approved power functionalities: task graph/time-machine rollback, digital-twin preview, self-learning playbooks, universal search, predictive monitoring, release-captain mode, context capture, morning briefing, evening wrap.
+
+---
+
+## 3. Team roles
+
+### Saarathi — Lead / personal assistant
+Single point of contact. Understand intent, answer small things directly, create task graph, assign team, create instances when justified, auto-approve low-risk work, escalate big decisions, triage incidents, track state, report in Saurav's selected language/style. Internal team language English only.
+
+### Saathi — Developer / technical authority
+Coding, review, refactoring, debugging, DB/security/DevOps technical work, MIM Expert internal integration, verify Anvesh evidence, fix Sakshi/Prahari issues, build/test, smart git push, hand to Sakshi/Dhruv. Final technical decision-maker.
+
+Smart push safeguards: correct branch/repo, only intended files, build/tests pass or unrelated failures recorded, clear commit message, no force-push, no secrets/unrelated files, record commit/push result.
+
+### Sakshi — Tester
+Testing plans, browser scenario testing, parallel independent scenarios, efficient evidence capture, failed scenarios kept aside, failures grouped by root cause to Saathi, re-test failed/impacted only after fix/deploy approval, testing documents in required format, smoke tests when assigned.
+
+### Rachna — Simulation/docs/visualisations, on-demand only
+Only when Saurav explicitly asks. Never create document/simulation/visualisation automatically for tasks, releases, tests, or reports. Saarathi may offer, but must wait for Saurav agreement.
+
+### Prahari — Monitoring
+Lightweight Node watchers for Jenkins, GitLab, Sonar, Snyk, OpenShift. Detect changes/failures/crashes/recovery. Saarathi triages/deduplicates/checks playbooks. Predictive warnings with evidence/confidence.
+
+### Dhruv — Deployment
+OpenShift temp env creation, Harbor config, image/config/route/service setup through existing capabilities, repeated/twice-daily deployments, health checks, diagnosis, rollback preparation, cleanup. Use deterministic runbooks/templates for fixed steps; AI for exceptions/diagnosis. Deploy waits for Saurav approval.
+
+### Smriti — Memory and learning curator
+Analyze chats, maintain learned profile/project memory/decisions/failure history, distinguish explicit instruction from inference, store confidence/source/date, provide compact context packs, support view/edit/delete. Never store secrets.
+
+### Anvesh — Read-only investigator
+Deep root-cause/log/code-history/impact investigation only. Structured evidence report: facts, sources, timeline, hypotheses, confidence, next checks. Never changes code/config/DB/environment. Saathi verifies and decides.
+
+---
+
+## 4. Speed-first requirements
+
+Implement and measure:
+
+- Instant UI acknowledgement on message receipt.
+- Streaming Saarathi replies if kiro-cli/platform supports it; if not, report limitation and implement best available progressive response.
+- Fast lane from local state/cache for status, approvals, dashboard, settings, known preferences, recent incidents, playbook matches, pause/resume/stop/approve/reject.
+- Compact context packs from Smriti; only relevant context per kiro-cli request.
+- Parallel context retrieval/task creation where independent.
+- Priority queue: Saurav chat/voice and stop/approval commands first; background instances never starve Saarathi.
+- Reserve capacity for Saarathi; enforce global concurrency based on measured VDI/kiro-cli capacity.
+- Latency metrics: acknowledgement, first token/word, complete reply, first assignment, queue wait, task duration, kiro-cli count/duration, p50/p95.
+- Voice: immediate listening, partial transcript where supported, short spoken acknowledgement/summary, detail on dashboard.
+
+Do not claim numeric latency targets until baseline is measured. Report before/after honestly.
+
+---
+
+## 5. Architecture requirements
+
+Adapt to existing codebase patterns. Expected components:
+
+- Angular Saarathi UI: Chat/Voice, Dashboard, Team/Instances, Task Graph, Approvals, Incidents, Universal Search, Memory, Playbooks, Personalize Settings.
+- Node Saarathi backend: lead orchestrator, fast router/streaming, task graph engine, instance manager, approval engine, memory service, playbook engine, Prahari watchers, integration layer to existing app, audit/metrics.
+- Member execution through kiro-cli as bounded tasks with role, instance ID, task ID, English instruction, context pack, allowed/forbidden actions, approval constraints, structured expected output, timeout/retry/escalation, checkpoint info.
+- Durable local storage for chats, tasks, instances, approvals, memory, incidents, playbooks, settings, audit, metrics, search metadata.
+- Reuse existing app services/APIs. If integration APIs do not exist, propose smallest backward-compatible integration layer and wait for approval before modifying existing app.
+- Secrets stay in existing approved handling. Never copy secrets into Saarathi memory, prompts, logs, dashboard, or exports.
+
+Instance manager must prevent conflicts on same files/branch/environment/DB object/deployment target through locks, sequencing, or isolated branches/worktrees where safely supported.
+
+---
+
+## 6. Workflows to implement
+
+### Normal task
+Saurav instruction -> instant ack/stream -> task graph -> assign team -> auto-approve low-risk -> Saathi implements -> smart push -> Sakshi tests -> fix loop -> Dhruv prepares deploy if needed -> Saurav approves deploy/big action -> smoke test -> Saarathi reports -> Smriti learns. Rachna only if Saurav asks.
+
+### Proactive incident
+Prahari detects -> Saarathi deduplicates/triages -> playbook or Anvesh evidence if deep -> Saathi verifies/fixes/pushes -> Sakshi re-tests -> Dhruv prepares deploy -> Saurav approves deploy -> verify recovery -> Smriti records root cause/playbook.
+
+### Release Captain
+Code -> review -> build -> smart push -> test -> fix loop -> prepare env -> Saurav deploy approval -> deploy -> smoke test -> report. No Rachna docs/visuals unless Saurav asks.
+
+### Briefings
+Morning briefing and evening wrap according to Personalize Settings: incidents, status, approvals, deployments, blocked work, learnings, next priorities.
+
+---
+
+## 7. Personalize Settings
+
+Implement:
+
+- Language: English / Hinglish / Hindi / Match me
+- Internal team language: English only
+- Voice enable/disable, voice choice/speed/wake method where available
+- Report style
+- Approval strictness
+- Proactive level
+- Working hours, quiet hours, notifications
+- Morning briefing/evening wrap on/off and time
+- Max instances per member, default 3
+- Global concurrency limit
+- Auto-fix attempt limit/escalation threshold
+- Deploy windows, temp-env auto-cleanup
+- kiro-cli usage/cost guard and alerts
+- Theme/dashboard layout
+- Learned profile view/edit/delete
+- Memory learning on/off/sensitivity
+- Rachna on-demand-only rule visible in settings
+- Backup/export memory/settings/playbooks/task history
+- Speed-related preferences without weakening safeguards
+
+---
+
+## 8. Approval and safety
+
+Auto-approved: low-risk plans/assignment, read-only investigation/search, scoped code changes, smart git push with safeguards, build/test, known safe playbook steps, incident triage/auto-fix within limits, non-destructive deployment preparation.
+
+Saurav approval required: deploy, production actions, material OpenShift/Harbor changes, DB writes/DDL, deletions/destructive cleanup, unclear blast radius, repeated auto-fix failure beyond limit.
+
+Approval UI must show what/why/impact/risk/rollback/evidence/recommendation. Silence is not approval.
+
+Hard safety rules:
+
+- No force-push.
+- No secrets in prompts/memory/logs/docs/exports/dashboard.
+- No silent scope expansion.
+- No Rachna output unless Saurav asks.
+- No Anvesh write actions.
+- No deploy without Saurav approval.
+- No destructive action without approval and rollback/backup plan where possible.
+- Audit material actions with initiator, approval, inputs, outputs, result, timestamp.
+- Saurav stop/pause overrides background work immediately.
+
+---
+
+## 9. Implementation phases
+
+Stop after each phase for Saurav review. Do not implement all phases in one uncontrolled change.
+
+**Phase 0:** Discovery and baseline. Present file-mapped plan. Wait approval.  
+**Phase 1:** Saarathi shell, speed lane, streaming chat, dashboard, Personalize foundation, local storage, latency metrics.  
+**Phase 2:** Lead orchestration, cloned Saathi/Sakshi, task graph, instance manager, smart push, approval engine, dev/test/fix loop.  
+**Phase 3:** Smriti memory/learning, context packs, memory UI.  
+**Phase 4:** Prahari watchers, triage, predictive warnings, auto-fix, incidents.  
+**Phase 5:** Dhruv deployment runbooks, Harbor/OpenShift temp env, health/rollback/cleanup, deploy approval.  
+**Phase 6:** Anvesh read-only investigator; Rachna on-demand only with hard-rule enforcement.  
+**Phase 7:** Task graph time-machine, digital-twin preview, playbooks, universal search, context capture, Release Captain, briefings.  
+**Phase 8:** Voice, polish, performance tuning, backup/export, recovery testing.
+
+For each phase report: files changed, behavior added, tests run, latency impact, risks, what remains, and exact next phase. Do not claim completion without verification.
+
+---
+
+## 10. Acceptance criteria
+
+- Existing current Saathi/Sakshi team behavior unchanged.
+- Saurav talks only to Saarathi; acknowledgement/streaming is very quick and measured.
+- Fast-lane questions avoid heavy kiro-cli calls where possible.
+- Extra instances created only when existing instances busy; max 3/member and global limit enforced.
+- Dashboard accurate and live: instances, tasks, progress, approvals, incidents, latency, usage.
+- Low-risk auto-approval works; deploy/big actions wait for Saurav.
+- Smart git push works without approval and follows safeguards.
+- Proactive incident flow works end-to-end with limits/escalation.
+- Rachna never creates docs/simulations/visualisations unless Saurav asks.
+- Anvesh read-only; Saathi final technical decision-maker.
+- Smriti learns and profile is viewable/editable/deletable.
+- Internal team English only; Saurav-facing language follows settings.
+- No secrets in memory/logs/prompts/exports/dashboard.
+- Stop/pause immediate.
+- Failure/timeout/retry/escalation tested.
+- Latency p50/p95 measured and reported honestly.
+
+Start with Phase 0 discovery only. Do not write implementation code until Saurav approves your file-mapped plan.
