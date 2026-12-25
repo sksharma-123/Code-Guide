@@ -1,4 +1,4 @@
-# Kiro Implementation Prompt — Saarathi App
+# Final Kiro Implementation Prompt — Saarathi App
 
 You are implementing **Saarathi**, a new private AI team app for Saurav Kumar on the client VDI. Saarathi connects to Saurav's existing Angular + Node app, whose Node backend calls kiro-cli per request.
 
@@ -223,9 +223,9 @@ Start with Phase 0 discovery only. Do not write implementation code until Saurav
 
 ---
 
-## 11. Addendum — Model Provider Layer
+## 11. Model Provider Layer
 
-Added after Saurav's decision on 25 December 2026. This is a required part of the design.
+This is a required part of the design.
 
 Implement a **Model Provider Layer** between Saarathi/team orchestration and AI execution. Do not scatter direct kiro-cli calls through member logic.
 
@@ -247,9 +247,9 @@ Requirements:
 
 ---
 
-## 12. Addendum — Must-have powers
+## 12. Must-have powers
 
-Added after Saurav's approval on 25 December 2026. These are required:
+These are required:
 
 1. **Risk/blast-radius score** before auto-approval, smart push, deployment preparation, DB/environment change, or proactive auto-fix. Score files/services/APIs/schema/DB/env/production impact, test coverage/Sakshi result, dependencies, reversibility/rollback, history, uncertainty. Show score, reasons, impact, verification, rollback, approval decision. Low risk flows; high/unclear/production/DB/destructive/weak-rollback goes to Saurav. Git push remains smart/automatic at acceptable risk, not a blanket gate. Deploy remains Saurav-approved.
 2. **Self-evaluation scorecard:** task/auto-fix success and repeats, Sakshi false-failure/flaky/retest rates, latency, token/provider/model usage and success, approval overturns, rollbacks, Saurav corrections. Smriti uses it to improve playbooks/routing/prompts/context. New auto-fix/playbook behavior may start shadow/propose-only and promote only after proven success. Dashboard shows trends/regressions.
@@ -259,9 +259,9 @@ Added after Saurav's approval on 25 December 2026. These are required:
 
 ---
 
-## 13. Addendum — Learning and adaptive team
+## 13. Learning and adaptive team
 
-Added after Saurav's instruction on 25 December 2026. Required: **all team members must be smart enough to learn and be adaptive.** Smriti curates shared memory, but learning is not only Smriti's job.
+Required: **all team members must be smart enough to learn and be adaptive.** Smriti curates shared memory, but learning is not only Smriti's job.
 
 Implement per-member learning loops:
 
@@ -282,7 +282,7 @@ Guardrails: no silent behavior drift; major autonomy/approval/safety/personality
 
 ## 14. North star — Simple prompt, complete outcome
 
-Added after Saurav's instruction on 25 December 2026. This is the acceptance test for every phase:
+This is the acceptance test for every phase:
 
 Saurav gives a simple prompt; Saarathi understands what he actually wants; team does everything; task completes quickly; Saurav does almost nothing.
 
@@ -295,3 +295,29 @@ Requirements:
 - Immediate acknowledgement, streaming progress, chat/voice priority, safe parallelism, fast lane/cache/playbooks/token-saver routing, concise outcome-first report.
 - Acceptance examples: "Fix Jenkins failure", "Test this change", "Deploy to temp", "Why is pod crashing?" must each become complete end-to-end workflows with verification and only necessary Saurav decision.
 - Measure success by fewer Saurav prompts/questions/manual steps per completed task, faster completion, high first-time success, low correction/rollback rate in self-evaluation scorecard.
+
+---
+
+## 15. Voice integration mode
+
+Do not build Skydive-like screen control. Build voice integration so Saurav can simply talk to Saarathi.
+
+Requirements:
+
+- Saurav talks only to Saarathi by voice/chat; internal team communication remains English only.
+- English/Hinglish/Hindi/Match-me voice from Personalize Settings.
+- Push-to-talk; optional wake/activation only if client policy and approved speech services allow.
+- Streaming STT, live transcript, immediate acknowledgement, streaming TTS, interruption/barge-in, correction flow.
+- Simple spoken prompt triggers north-star end-to-end execution and concise spoken outcome.
+- Voice status, approvals, pause/resume/stop, priority, report detail, follow-ups.
+- Dashboard/chat retain transcript/task graph/approvals/evidence/report.
+- Deploy/big/risky voice approval only after Saarathi reads action/risk/impact/rollback and Saurav explicitly confirms. Silence/unclear/low-confidence audio is never approval. Sensitive actions may require dashboard confirmation. No password/credential dictation/storage. Mic mute/listening indicator/transcript correction/voice disable required.
+- Phase 0 discovery: VDI mic/speaker, approved STT/TTS, browser/native constraints, latency, Hinglish/Hindi quality, wake feasibility, privacy, chat fallback.
+
+- Powerful Hindi/Hinglish/English/code-switching understanding and transcription of Saurav's natural speech; no special command format. Auto language detection/Match-me, original transcript plus internal English intent, Indian accent handling, pauses/fillers/incomplete/corrected sentences, custom vocabulary/context biasing for MIM/team/Jenkins/GitLab/OpenShift/Harbor/Sonar/Snyk/services/branches/environments/recent tasks, streaming partial transcript, punctuation/confidence/context correction/editable transcript, learn from corrections with versioned rollback, noise/echo handling, confirm only low-confidence/consequential parts. Phase 0 benchmark approved STT options on Saurav-style technical Hindi/Hinglish/English for accuracy/latency/code-switching/custom vocabulary/privacy/VDI fit; route STT/TTS through Model Provider Layer for swapping.
+
+---
+
+## 16. Final instruction
+
+Treat this as the final Saarathi design for Phase 0 discovery. Do not add Sampark, a dedicated mock-data member, Jira integration, Ollama/local AI, or Skydive-like screen control unless Saurav explicitly changes the decision. Present discovery findings and a file-mapped phased plan first; wait for Saurav approval before coding.

@@ -1,4 +1,4 @@
-# Saarathi — Detailed Implementation Plan
+# Saarathi — Final Detailed Implementation Plan
 
 **Owner:** Saurav Kumar  
 **Date:** 25 December 2026  
@@ -722,7 +722,7 @@ If any answer conflicts with this plan, Kiro must stop and report the conflict w
 
 ---
 
-## 15. Final team summary
+## 15. Team summary
 
 ```text
 Saurav
@@ -740,9 +740,8 @@ Saarathi is Saurav's private, speed-first AI team: proactive, parallel, memory-r
 
 ---
 
-## 16. Addendum — Model Provider Layer and token-saver routing
+## 16. Model Provider Layer and token-saver routing
 
-Added after Saurav's decision on 25 December 2026.
 
 Saarathi must include a **Model Provider Layer**. When Saarathi assigns a task to a team member, he also assigns the model/provider for that task based on the nature of the work.
 
@@ -845,9 +844,8 @@ Smriti/self-evaluation should track per-provider/model success rate, latency, to
 
 ---
 
-## 17. Addendum — Must-have powers
+## 17. Must-have powers
 
-Added after Saurav's approval on 25 December 2026.
 
 ### 17.1 Risk and blast-radius score
 
@@ -883,9 +881,9 @@ Skill library and shadow-mode promotion are important later-phase items; shadow 
 
 ---
 
-## 18. Addendum — Every team member must learn and adapt
+## 18. Every team member must learn and adapt
 
-Added after Saurav's instruction on 25 December 2026: all team members must be smart enough to learn and be adaptive.
+All team members must be smart enough to learn and be adaptive.
 
 Learning is not only Smriti's job. Smriti curates shared memory, but **every member has its own learning loop** in its domain, and Saarathi adapts orchestration itself.
 
@@ -921,7 +919,6 @@ Adaptation must be measurable through the self-evaluation scorecard. A learning 
 
 ## 19. North star — Simple prompt, complete outcome, almost nothing for Saurav
 
-Added after Saurav's instruction on 25 December 2026.
 
 Saurav's core expectation: he gives a simple prompt, Saarathi understands what he actually wants, team does everything, task completes quickly, and Saurav has to do almost nothing.
 
@@ -951,3 +948,67 @@ Saarathi acknowledges immediately, streams progress, prioritizes Saurav chat/voi
 - "Why is pod crashing?" -> Anvesh/Saathi evidence, root cause, fix proposal or auto-fix under risk rules, verification.
 
 Success metric: fewer Saurav prompts/questions/manual steps per completed task, faster completion, high first-time success, low correction/rollback rate, measured in self-evaluation scorecard.
+
+---
+
+## 20. Voice integration mode — Talk to Saarathi
+
+Saurav decided to leave Skydive-like screen control and build voice integration so he can simply talk to Saarathi.
+
+### 20.1 Experience
+
+- Saurav talks only to Saarathi by voice or chat; Saarathi commands team internally in English.
+- Voice supports English, Hinglish, Hindi, and Match-me from Personalize Settings.
+- Push-to-talk and optional wake/activation method subject to client VDI policy and available approved speech services.
+- Streaming speech-to-text with live transcript, immediate acknowledgement, streaming text-to-speech response, and interruption/barge-in so Saurav can stop/correct Saarathi mid-sentence.
+- Simple spoken prompt must trigger north-star behavior: intent understanding, end-to-end team execution, quick completion, concise spoken outcome.
+- Voice commands include status, approvals, pause/resume/stop task, priority change, report detail, and follow-up questions.
+- Dashboard/chat show transcript, task graph, approvals, evidence, and final report; voice is not the only record.
+
+### 20.2 Safety and approvals
+
+- Voice approval allowed only with clear confirmation flow for deploy/big/risky actions: Saarathi reads action, risk, impact, rollback, then Saurav confirms explicitly.
+- Silence, unclear audio, or low transcription confidence is never approval.
+- Sensitive actions may require dashboard confirmation under settings/policy.
+- No password/credential dictation or storage.
+- Mic mute, listening indicator, transcript correction, and voice disable in settings.
+
+### 20.3 Technical discovery
+
+Phase 0 must verify client VDI microphone/speaker access, approved STT/TTS options, browser/native constraints, latency, Hinglish/Hindi quality, wake-word feasibility, privacy/data handling, and fallback to chat. Do not build Skydive-like screen control in this plan.
+
+### 20.4 Powerful Hindi/Hinglish/English understanding and transcription
+
+Voice must easily understand and transcribe Saurav's natural language in Hindi, Hinglish, English, and mixed code-switching within the same sentence. Saurav should not need to speak in a special command format.
+
+Requirements:
+
+- Automatic language detection per utterance and Match-me response language; preserve original transcript and produce accurate internal English intent/task for team.
+- Strong handling of Indian English/Hindi accents, natural pauses, fillers, incomplete sentences, corrections mid-sentence, names, and technical vocabulary such as MIM, Saathi, Sakshi, Saarathi, Jenkins, GitLab, OpenShift, Harbor, Sonar, Snyk, Angular, Spring Boot, branch/service/environment names.
+- Custom vocabulary/context biasing from project memory, team names, services, branches, environments, recent tasks, and Smriti learned corrections.
+- Streaming partial transcript, punctuation, confidence per segment, context-aware correction, and editable transcript before consequential action.
+- Learn from Saurav transcript corrections and repeated phrases; adaptation versioned and reversible.
+- Noise handling, echo cancellation where available, mic quality indicator, and graceful fallback to chat/push-to-talk.
+- Confirm only low-confidence or consequential parts; do not slow normal conversation with repeated confirmation.
+- Phase 0 must benchmark approved STT options with Saurav-style Hindi/Hinglish/English technical sentences for accuracy, latency, code-switching, custom vocabulary, privacy, and VDI compatibility. Choose provider through Model Provider Layer so STT/TTS can be swapped.
+
+---
+
+## 21. Finalization checklist
+
+This plan is final for Kiro Phase 0 discovery and phased implementation, subject to codebase/client-policy findings.
+
+Final scope includes:
+
+- Separate Saarathi app only for Saurav on client VDI, connected to existing app; existing team Saathi/Sakshi untouched.
+- Saarathi lead/personal assistant; Saathi, Sakshi, Rachna, Prahari, Dhruv, Smriti, Anvesh; max 3 instances per member, only when busy.
+- Simple prompt -> intent understanding -> end-to-end execution -> quick verified outcome; Saurav does almost nothing.
+- Chat + voice integration; English/Hinglish/Hindi/Match-me for Saurav, English internally.
+- Speed-first fast lane, streaming, priority, compact context, latency measurement.
+- Model Provider Layer with per-task model assignment, token-saver and degraded modes; no Ollama assumption.
+- Risk/blast-radius score, self-evaluation scorecard, prompt/playbook versioning, test-data/mock-data factory.
+- Every member learns and adapts with guardrails and rollback.
+- Proactive monitoring/auto-fix, smart git push, deploy approval, Release Captain, task graph/rollback, digital twin, playbooks, universal search, predictive monitoring, context capture, briefings.
+- Rachna on-demand only; Anvesh read-only/deep-investigation only; no Jira integration assumption; no Skydive-like screen control.
+
+Kiro must start with Phase 0 discovery, present file-mapped implementation plan, and wait for Saurav approval before coding.
