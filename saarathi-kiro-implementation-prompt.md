@@ -220,3 +220,27 @@ For each phase report: files changed, behavior added, tests run, latency impact,
 - Latency p50/p95 measured and reported honestly.
 
 Start with Phase 0 discovery only. Do not write implementation code until Saurav approves your file-mapped plan.
+
+---
+
+## 11. Addendum — Model Provider Layer
+
+Added after Saurav's decision on 25 December 2026. This is a required part of the design.
+
+Implement a **Model Provider Layer** between Saarathi/team orchestration and AI execution. Do not scatter direct kiro-cli calls through member logic.
+
+Requirements:
+
+- Provider interface with id/name, capabilities, streaming/tool/context support, health/availability, usage/token state where known, latency/success metrics, and structured execute result.
+- Providers: kiro-cli primary; no-AI deterministic/cache/runbook provider; future local Ollama/llama.cpp provider only if client policy and VDI resources allow; future approved endpoint provider.
+- Downloading Ollama on the client system is mostly not possible currently. Do not assume it, do not use unofficial/portable workarounds, and do not block the design on it.
+- When Saarathi assigns a task, he also assigns provider/model based on task type, complexity, risk/blast radius, context/tool needs, speed priority, token budget, provider health/queue, past success/latency, and privacy/policy constraints.
+- Record per task: member/instance, provider/model assigned, selection reason, expected usage, fallback/queue rule, actual provider/model used, duration, usage/tokens where available, success/failure.
+- Dashboard/task graph must show model/provider per instance/task and why it was chosen.
+- Fast lane/no-AI routing for status, dashboard, approvals, settings, search, known playbooks, deterministic Prahari/Dhruv work.
+- Token-saver mode: warn before exhaustion where possible, reserve capacity for Saurav chat/voice and critical fixes, queue/defer low-priority background AI work, compact Smriti context packs, cache/playbook reuse, focused smaller calls.
+- Degraded mode when kiro tokens are utilised/down: UI/dashboard/approvals/settings/memory/search/task graph/audit remain available; new tasks queue with context; deterministic watchers/runbooks continue; AI steps wait clearly; resume from checkpoints on recovery with idempotency against duplicate push/deploy/actions; never pretend queued AI work completed.
+- If local/alternate provider is later approved, switch suitable tasks, reduce global concurrency to protect VDI, label provider/model in results, and require stronger verification for high-risk work done by weaker models.
+- Personalize Settings: provider order, token-saver threshold/behavior, reserve capacity, allow/disallow local provider if later approved, per-member default model/provider, degraded/local concurrency, dashboard model-detail visibility.
+- Track per-provider/model success, latency, usage, retry rate, and task type for routing improvement.
+- Phase 0 discovery must report: kiro-cli model selection options, streaming support, token/usage visibility, rate-limit behavior, error signals for exhausted tokens, and any client-approved alternate/local AI options.

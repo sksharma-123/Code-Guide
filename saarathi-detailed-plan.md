@@ -737,3 +737,108 @@ Saurav
 ```
 
 Saarathi is Saurav's private, speed-first AI team: proactive, parallel, memory-rich, controlled by clear approval gates, and connected to the existing platform without disturbing the team edition.
+
+---
+
+## 16. Addendum — Model Provider Layer and token-saver routing
+
+Added after Saurav's decision on 25 December 2026.
+
+Saarathi must include a **Model Provider Layer**. When Saarathi assigns a task to a team member, he also assigns the model/provider for that task based on the nature of the work.
+
+### 16.1 Provider abstraction
+
+Team/member logic must not call kiro-cli directly everywhere. All AI execution goes through a provider interface, for example:
+
+```text
+ModelProvider
+  - id / display name
+  - capabilities: chat, coding, reasoning, vision, tool use, streaming, context size
+  - health / availability
+  - token or usage budget state where known
+  - latency and success metrics
+  - execute(task, context, constraints) -> structured result
+```
+
+Providers may include:
+
+- **Kiro provider:** primary provider through kiro-cli.
+- **Local provider:** future Ollama/llama.cpp/local model only if client policy and VDI resources allow. Downloading Ollama is mostly not possible currently, so this must not be assumed.
+- **Approved endpoint provider:** any future client-approved AI endpoint.
+- **No-AI/deterministic provider:** scripts, watchers, runbooks, cache, search, and local state for work that does not need AI.
+
+### 16.2 Model assignment per task
+
+For every task node, Saarathi records:
+
+- Assigned member and instance
+- Assigned provider and model, where model selection is available
+- Reason for selection
+- Task complexity and risk
+- Expected token/usage cost where estimable
+- Latency requirement
+- Fallback provider/model or queue rule
+- Actual provider/model used, duration, tokens/usage where available, success/failure
+
+Dashboard and task graph must show which model each instance is using and why.
+
+### 16.3 Routing policy
+
+Saarathi chooses model/provider based on:
+
+- Task type: chat, coding, testing, investigation, memory, deployment diagnosis, document/visualisation only when Saurav asks
+- Complexity and blast radius
+- Required context size and tool use
+- Speed requirement; Saurav chat/voice has priority
+- Token budget remaining and reset timing where known
+- Provider health, rate limits, and queue length
+- Past success/latency for similar tasks
+- Privacy/client-policy constraints
+
+Examples:
+
+- Status/settings/approval/dashboard/search/known playbook: no-AI fast lane.
+- Simple summary/classification/log triage/test-data: smallest capable approved model or deterministic logic.
+- Complex coding/root-cause/architecture: strongest available kiro model/provider.
+- Deep investigation evidence collection: capable reasoning model, read-only constraints enforced outside the model.
+- Deployment fixed steps: Dhruv deterministic runbooks; AI only for diagnosis/exceptions.
+- Rachna: only when Saurav asks, regardless of model availability.
+
+### 16.4 Token-saver mode
+
+When kiro usage is high or tokens are near exhaustion:
+
+- Warn Saurav before exhaustion where usage data allows.
+- Reserve remaining capacity for Saurav chat/voice and critical fixes.
+- Queue or defer low-priority background AI work.
+- Increase cache/playbook reuse and compact context packs from Smriti.
+- Split tasks into focused calls; avoid repeating large context.
+- Prefer deterministic Prahari/Dhruv automation over AI calls.
+- Show token/usage state, queue, and expected resume behavior on dashboard.
+
+### 16.5 Degraded mode when kiro tokens are utilised
+
+If kiro is exhausted, rate-limited, or down and no approved local/alternate provider is available:
+
+- Saarathi UI, dashboard, approvals, settings, memory, search, task graph, and audit remain available from local storage.
+- New tasks are accepted, prioritized, and queued with context; work is not lost.
+- Prahari watchers and deterministic Dhruv checks continue where integrations allow.
+- AI-dependent steps wait with clear status instead of failing the whole task.
+- On recovery/token reset, queued work resumes from checkpoints with idempotency protection against duplicate push/deploy/actions.
+- Saarathi must never pretend AI work completed when it only queued.
+
+If a local/approved alternate provider becomes available later, Saarathi may switch suitable tasks to it, reduce global concurrency to protect VDI resources, label results with provider/model used, and require stronger verification for high-risk work completed by a weaker model.
+
+### 16.6 Settings and evaluation
+
+Personalize Settings must include model-routing controls:
+
+- Preferred provider order
+- Token-saver threshold and behavior
+- Reserve capacity for chat/critical work
+- Allow/disallow local provider if later approved
+- Per-member default model/provider where available
+- Maximum concurrency in local/degraded mode
+- Show/hide model details on dashboard
+
+Smriti/self-evaluation should track per-provider/model success rate, latency, token use, retry rate, and task type so routing improves over time.
