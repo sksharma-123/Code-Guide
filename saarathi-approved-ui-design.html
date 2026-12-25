@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Saarathi — Main Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#070a14;--bg2:#0b0f1e;--panel:#10172a;--panel2:#141d36;--line:rgba(148,170,220,.14);--line2:rgba(160,182,232,.26);
+ --text:#f2f4fb;--muted:#a3aec6;--faint:#6b7794;--accent:#f6a93b;--accent2:#2dd4bf;--violet:#9d8cff;
+ --good:#3ddc97;--warn:#fbbf24;--bad:#fb7185;--chip:rgba(148,170,220,.09);--input:rgba(10,14,28,.72);
+ --glass:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.018) 55%,rgba(255,255,255,.035));
+ --glassline:rgba(190,205,245,.16);--shadow:0 30px 70px -18px rgba(0,0,0,.65),0 12px 28px -12px rgba(0,0,0,.5);
+ --glow:rgba(246,169,59,.5);--dawn:rgba(246,140,40,.20);--ink-on-accent:#241300;
+}
+html[data-theme="daylight"]{--bg:#edf0f6;--bg2:#e4e9f2;--panel:#ffffff;--panel2:#f7f9fc;--line:rgba(35,55,95,.12);--line2:rgba(35,55,95,.24);
+ --text:#131e33;--muted:#54637c;--faint:#8494ab;--chip:rgba(35,55,95,.06);--input:rgba(255,255,255,.85);
+ --glass:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,255,255,.66));--glassline:rgba(35,55,95,.14);
+ --shadow:0 30px 60px -22px rgba(35,55,95,.28),0 10px 24px -12px rgba(35,55,95,.18);--dawn:rgba(246,140,40,.16)}
+html[data-theme="ocean"]{--bg:#04121b;--bg2:#071c29;--panel:#0a2636;--panel2:#0d3045;--text:#eaf7fc;--muted:#97bccc;--faint:#5f8596;
+ --accent:#2fd4ee;--accent2:#3ddc97;--violet:#7dd3fc;--input:rgba(5,22,33,.75);--glow:rgba(47,212,238,.45);--dawn:rgba(34,180,220,.18);--ink-on-accent:#03222b}
+html[data-theme="ember"]{--bg:#140a08;--bg2:#1c100c;--panel:#271711;--panel2:#301c15;--text:#fdf1e9;--muted:#c8a892;--faint:#9a7660;
+ --accent:#fb843c;--accent2:#f5c04e;--violet:#f0a6c0;--input:rgba(26,14,10,.75);--glow:rgba(251,132,60,.5);--dawn:rgba(240,100,40,.22);--ink-on-accent:#2a1200}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);overflow:hidden;background:
+ radial-gradient(1100px 620px at 50% -18%,var(--dawn),transparent 62%),
+ radial-gradient(820px 560px at 108% 112%,color-mix(in srgb,var(--violet) 13%,transparent),transparent 60%),
+ radial-gradient(700px 520px at -14% 108%,color-mix(in srgb,var(--accent2) 8%,transparent),transparent 60%),
+ linear-gradient(180deg,var(--bg2),var(--bg) 42%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background-image:radial-gradient(rgba(200,214,250,.16) 1px,transparent 1.4px);background-size:34px 34px;
+ -webkit-mask-image:radial-gradient(900px 560px at 50% 0%,#000,transparent 72%);mask-image:radial-gradient(900px 560px at 50% 0%,#000,transparent 72%)}
+html[data-theme="daylight"] body::before{background-image:radial-gradient(rgba(35,55,95,.14) 1px,transparent 1.4px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.032;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:36px}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+::selection{background:var(--accent);color:var(--ink-on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.mono{font-family:"JetBrains Mono",monospace}
+.serif{font-family:Newsreader,Georgia,serif}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);height:100dvh;position:relative;z-index:1}
+
+/* ============ the living orb ============ */
+.orbwrap{position:relative;flex:none;width:52px;height:52px}
+.orbhalo{position:absolute;inset:-38%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 66%);filter:blur(14px);opacity:.75;animation:halo 4.2s ease-in-out infinite;pointer-events:none}
+.orb{position:absolute;inset:15%;border-radius:50%;
+ background:radial-gradient(circle at 31% 26%,#fffbe9 0%,#ffe3a1 20%,#ffb03a 46%,#f07f13 68%,#c2410c 88%,#7c3aed 128%);
+ box-shadow:0 0 30px var(--glow),inset -8px -11px 20px rgba(90,20,0,.5),inset 6px 7px 14px rgba(255,255,255,.55);
+ animation:breathe 4.2s ease-in-out infinite}
+.orb::after{content:"";position:absolute;left:16%;top:9%;width:34%;height:22%;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(3px);transform:rotate(-24deg)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--accent);
+ border-right-color:color-mix(in srgb,var(--accent2) 65%,transparent);animation:spin 10s linear infinite}
+.ring::after{content:"";position:absolute;top:-3px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px var(--accent)}
+.ring.r2{inset:-7%;border-top-color:transparent;border-bottom-color:color-mix(in srgb,var(--violet) 80%,transparent);
+ border-style:dashed;border-width:1px;animation-duration:22s;animation-direction:reverse;opacity:.55}
+.ring.r2::after{background:var(--violet);box-shadow:0 0 9px var(--violet);top:auto;bottom:-3px}
+.orbwrap .live{position:absolute;right:2%;bottom:4%;width:11px;height:11px;border-radius:50%;background:var(--good);border:2.5px solid var(--bg2);z-index:2}
+.orbwrap.sm{width:36px;height:36px}.orbwrap.sm .orbhalo{inset:-30%;opacity:.55}.orbwrap.sm .live{display:none}
+.orbwrap.hero{width:128px;height:128px}
+.orbwrap.hero .orb{box-shadow:0 0 64px var(--glow),inset -14px -18px 34px rgba(90,20,0,.5),inset 10px 12px 24px rgba(255,255,255,.55)}
+body[data-orb="thinking"] .ring{animation-duration:2.6s}
+body[data-orb="thinking"] .orb{animation-duration:1.5s}
+body[data-orb="listening"] .orb{animation-duration:.95s}
+body[data-orb="listening"] .orbhalo{opacity:1;animation-duration:1.1s}
+body[data-orb="running"] .orbhalo{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.065)}}
+@keyframes halo{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.1);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.orb,.ring,.orbhalo{animation:none}}
+
+/* ============ sidebar ============ */
+.side{display:flex;flex-direction:column;padding:26px 18px 22px;gap:3px}
+.brand{display:flex;align-items:center;gap:14px;padding:4px 8px 30px}
+.brand h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:25px;margin:0;letter-spacing:.01em;line-height:1}
+.brand p{margin:5px 0 0;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.nav{position:relative;display:flex;align-items:center;gap:12px;white-space:nowrap;width:100%;text-align:left;
+ padding:12px 14px;border-radius:14px;font-weight:700;font-size:14px;color:var(--muted);transition:.22s}
+.nav svg{width:19px;height:19px;flex:none;opacity:.85}
+.nav:hover{background:var(--chip);color:var(--text);transform:translateX(2px)}
+.nav.on{background:var(--glass);color:var(--text);box-shadow:inset 0 0 0 1px var(--glassline),0 10px 26px -14px rgba(0,0,0,.55)}
+.nav.on::before{content:"";position:absolute;left:-18px;top:22%;height:56%;width:3px;border-radius:99px;
+ background:linear-gradient(180deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+.nav.on svg{color:var(--accent);opacity:1}
+.nav .bdg{margin-left:auto;background:linear-gradient(135deg,#ffb03a,#f07f13);color:var(--ink-on-accent);
+ font-size:10.5px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap;box-shadow:0 5px 14px -4px var(--glow)}
+.sidefoot{margin-top:auto;padding:18px 8px 0;border-top:1px solid var(--line)}
+.health{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;color:var(--muted);padding-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 16%,transparent);flex:none}
+.dot.amber{background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 16%,transparent)}
+.dot.grey{background:var(--faint);box-shadow:none}
+.userrow{display:flex;gap:11px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--accent2));
+ display:grid;place-items:center;font-weight:800;font-size:13px;color:#0b1020;flex:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.userrow b{font-size:13.5px;display:block}.userrow span{font-size:11.5px;color:var(--muted)}
+
+/* ============ main frame ============ */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.topbar{display:flex;align-items:center;gap:14px;padding:18px 30px 6px;flex:none}
+.topbar h2{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:22px;margin:0;white-space:nowrap}
+.topbar .sub{color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.topbar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--glassline);
+ border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;white-space:nowrap;color:var(--muted);backdrop-filter:blur(14px)}
+.searchbtn{display:flex;align-items:center;gap:9px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--glassline);
+ border-radius:99px;padding:0 16px;height:40px;font-size:13px;font-weight:600;color:var(--faint);width:224px;backdrop-filter:blur(14px);transition:.2s}
+.searchbtn:hover{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line2)}
+.searchbtn kbd{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10.5px;background:var(--chip);
+ border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 308px;flex:1;min-height:0}
+.scroll{overflow-y:auto;min-width:0;min-height:0;scroll-behavior:smooth}
+.view{display:none}.view.on{display:block;animation:viewIn .45s cubic-bezier(.2,.8,.25,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.scroll{scroll-behavior:auto}}
+.page{max-width:860px;margin:0 auto;padding:36px 32px 76px}
+.page.wide{max-width:990px}
+.page h3.big{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:31px;margin:0 0 8px;letter-spacing:.005em}
+.page h3.big em{font-style:italic;color:var(--accent)}
+.page .lede{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 0 30px;max-width:620px}
+
+/* buttons & tags */
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;border-radius:13px;padding:11px 18px;font-weight:800;
+ font-size:13.5px;border:1px solid var(--line2);background:var(--glass);transition:.22s;white-space:nowrap;overflow:hidden}
+.btn:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.primary{background:linear-gradient(135deg,#ffc15c,#f68b1e 55%,#ec6a0c);color:var(--ink-on-accent);border-color:transparent;
+ box-shadow:0 14px 30px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);
+ transform:translateX(-120%);transition:transform .65s ease}
+.btn.primary:hover::after{transform:translateX(120%)}
+.btn.teal{border-color:color-mix(in srgb,var(--accent2) 45%,transparent);color:var(--accent2)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 38%,transparent)}
+.btn.sm{padding:8px 14px;font-size:12.5px;border-radius:11px;min-height:35px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px;
+ background:var(--chip);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 38%,transparent)}
+.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 38%,transparent)}
+.tag.acc{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+ background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.bar{height:6px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+ transition:width .9s cubic-bezier(.2,.8,.25,1);position:relative}
+
+/* ============ hero greeting ============ */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 24px 6px}
+.hero h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(34px,4.4vw,47px);line-height:1.12;
+ margin:26px 0 0;letter-spacing:.002em}
+.hero h2 em{font-style:italic;background:linear-gradient(92deg,#ffd166,var(--accent) 55%,#f07f13);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px;line-height:1.7;margin:14px 0 0;max-width:520px}
+.orbstate{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 16px 8px 13px;border-radius:99px;
+ background:var(--glass);box-shadow:inset 0 0 0 1px var(--glassline);font-size:12.5px;font-weight:700;color:var(--muted);backdrop-filter:blur(12px)}
+.wave{display:inline-flex;align-items:center;gap:3px;height:16px}
+.wave i{width:3px;height:5px;border-radius:99px;background:var(--accent);transition:.3s}
+body[data-orb="listening"] .wave i,body[data-orb="thinking"] .wave i{animation:wave 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}
+.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+@keyframes wave{0%,100%{height:5px}50%{height:16px}}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+
+/* ============ chat: editorial, not boxy ============ */
+.chatcol{max-width:780px;margin:0 auto;padding:30px 32px 28px;display:flex;flex-direction:column;gap:30px}
+.msgrow{display:flex;gap:15px;align-items:flex-start;animation:msgIn .5s cubic-bezier(.2,.85,.3,1)}
+.msgrow.me{justify-content:flex-end}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.msgrow{animation:none}}
+.bubble{font-size:15.5px;line-height:1.72;max-width:88%}
+.bubble.them{padding-top:3px}
+.bubble .who{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.bubble p{margin:0;color:color-mix(in srgb,var(--text) 94%,transparent)}
+.bubble.me{max-width:74%;padding:14px 19px;border-radius:20px 20px 6px 20px;font-weight:600;
+ background:linear-gradient(135deg,#ffc15c,#f68b1e 58%,#ec6a0c);color:var(--ink-on-accent);
+ box-shadow:0 16px 34px -14px var(--glow),inset 0 1px 0 rgba(255,255,255,.5)}
+.bubble.me p{color:var(--ink-on-accent)}
+.bubble .acts{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.typing{display:inline-flex;gap:5px;padding:7px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.22;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chipbtn{padding:9px 16px;border-radius:99px;border:1px solid var(--glassline);color:var(--muted);font-weight:700;
+ font-size:12.8px;background:var(--glass);backdrop-filter:blur(12px);transition:.22s}
+.chipbtn:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);transform:translateY(-1px)}
+
+/* composer */
+.composerwrap{flex:none;padding:8px 32px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 82%,transparent) 34%)}
+.composer{max-width:780px;margin:0 auto}
+.composer .chips{margin-bottom:12px;justify-content:center}
+.composerbox{display:flex;gap:10px;align-items:flex-end;border-radius:24px;padding:9px;
+ background:var(--glass);backdrop-filter:blur(20px) saturate(1.25);
+ box-shadow:inset 0 0 0 1px var(--glassline),var(--shadow);transition:.28s}
+.composerbox:focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 62%,transparent),
+ 0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent),0 24px 50px -18px var(--glow)}
+.composerbox textarea{flex:1;background:none;border:0;outline:0;resize:none;font-size:15.5px;line-height:1.55;
+ padding:11px 10px;min-height:47px;max-height:130px}
+.composerbox textarea::placeholder{color:var(--faint)}
+.mic{width:47px;height:47px;border-radius:50%;border:1px solid var(--glassline);background:var(--chip);
+ display:grid;place-items:center;flex:none;transition:.22s;color:var(--muted)}
+.mic:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.mic.rec{background:var(--bad);color:#fff;border-color:transparent;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(251,113,133,.45)}50%{box-shadow:0 0 0 9px rgba(251,113,133,0)}}
+.sendbtn{width:47px;height:47px;border-radius:50%;padding:0;justify-content:center;flex:none}
+.sendbtn svg{width:19px;height:19px}
+.composernote{max-width:780px;margin:12px auto 0;text-align:center;font-size:12px;color:var(--faint);font-weight:600}
+.composernote b{color:var(--muted)}
+
+/* ============ working plan card ============ */
+.plancard{position:relative;flex:1;min-width:0;border-radius:26px;padding:27px 28px 24px;overflow:hidden;
+ background:var(--glass);backdrop-filter:blur(20px) saturate(1.2);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,var(--glassline)),var(--shadow)}
+.plancard::before{content:"";position:absolute;inset:0 0 auto;height:150px;pointer-events:none;
+ background:radial-gradient(520px 150px at 22% -40px,var(--dawn),transparent 70%)}
+.plancard>*{position:relative}
+.plancard .kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.riskgauge{margin-left:auto;display:flex;align-items:center;gap:11px;text-align:left}
+.riskgauge svg{width:58px;height:58px;transform:rotate(-90deg)}
+.riskgauge .track{fill:none;stroke:var(--chip);stroke-width:6}
+.riskgauge .arc{fill:none;stroke:var(--good);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.25,1)}
+.riskgauge b{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:29px;line-height:1;display:block;color:var(--text)}
+.riskgauge span{font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.plancard h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:27px;line-height:1.2;margin:0 0 9px;max-width:88%}
+.plancard .why{color:var(--muted);font-size:14.3px;line-height:1.72;margin:0;max-width:640px}
+.plancard .why b{color:var(--text)}
+.planfacts{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 6px}
+.steps{position:relative;margin-top:12px}
+.steps::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:1.5px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,transparent),var(--line2) 55%,var(--line))}
+.step{position:relative;display:grid;grid-template-columns:29px minmax(0,1fr) auto;gap:14px;align-items:center;
+ padding:11.5px 2px;width:100%;text-align:left;border-radius:12px;transition:.2s}
+.step:hover{background:var(--chip)}
+.step .n{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;
+ background:var(--bg2);border:1.5px solid var(--line2);color:var(--muted);z-index:1;transition:.35s}
+.step.done .n{background:linear-gradient(135deg,#4ade80,var(--good));color:#06281a;border-color:transparent;
+ box-shadow:0 6px 16px -6px color-mix(in srgb,var(--good) 70%,transparent)}
+.step.run .n{background:linear-gradient(135deg,#ffc15c,#f07f13);color:var(--ink-on-accent);border-color:transparent;
+ box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent),0 8px 18px -6px var(--glow);animation:stepPulse 1.7s ease-in-out infinite}
+@keyframes stepPulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent),0 8px 18px -6px var(--glow)}
+ 50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 7%,transparent),0 8px 18px -6px var(--glow)}}
+@media(prefers-reduced-motion:reduce){.step.run .n{animation:none}}
+.step b{font-size:14.2px;display:block;font-weight:700}
+.step.done b{color:var(--muted)}
+.step p{margin:2px 0 0;color:var(--muted);font-size:12.8px;line-height:1.55}
+.step .owner{font-size:11.5px;font-weight:800;color:var(--faint);white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.details{display:none;margin-top:15px;background:var(--input);border:1px solid var(--line);border-radius:16px;
+ padding:17px 19px;font-size:13.3px;line-height:1.8;color:var(--muted)}
+.details.open{display:block;animation:viewIn .35s ease}
+.details b{color:var(--text)}
+.planstatus{display:flex;align-items:center;gap:10px;margin-top:19px;padding:13px 16px;border-radius:14px;
+ background:var(--chip);border:1px solid var(--line);font-size:13.6px;font-weight:700;line-height:1.55}
+.planstatus .sdot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--warn);
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 16%,transparent)}
+.planstatus.running .sdot{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);animation:blink 1.4s infinite}
+.planstatus.done .sdot{background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 16%,transparent)}
+.planstatus.rejected .sdot{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 16%,transparent)}
+.planactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.planactions .btn.primary{padding:13px 24px;font-size:14.5px;border-radius:15px}
+.progresswrap{margin-top:17px}
+.progresswrap .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+
+/* ============ team status rail ============ */
+.teampanel{margin:14px 20px 20px 4px;border-radius:26px;padding:24px 18px;overflow-y:auto;align-self:start;
+ max-height:calc(100% - 34px);background:var(--glass);backdrop-filter:blur(20px) saturate(1.2);
+ box-shadow:inset 0 0 0 1px var(--glassline),var(--shadow)}
+.teampanel h4{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:18px;margin:0 6px 5px}
+.teampanel .note{font-size:12.3px;color:var(--muted);line-height:1.6;margin:0 6px 15px}
+.trow{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 9px;border-radius:16px;transition:.22s}
+.trow:hover{background:var(--chip);transform:translateX(2px)}
+.mava{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:12px;
+ color:#10131c;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 16px -8px rgba(0,0,0,.55)}
+.trow .tx{flex:1;min-width:0}
+.trow b{font-size:13.8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.trow .role{font-size:10.5px;color:var(--faint);font-weight:700;letter-spacing:.02em}
+.trow .doing{font-size:12.3px;color:var(--muted);line-height:1.5;margin-top:2px;display:block}
+.trow .dot{margin-top:7px}
+.panelstats{margin:16px 6px 2px;border-top:1px solid var(--line);padding-top:17px;display:grid;gap:15px}
+.pstat{font-size:12.5px;color:var(--muted);font-weight:700}
+.pstat b{color:var(--text);float:right;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.pstat .bar{margin-top:8px;clear:both}
+
+/* team status view */
+.teamlist{border-radius:24px;overflow:hidden;background:var(--glass);backdrop-filter:blur(18px);
+ box-shadow:inset 0 0 0 1px var(--glassline),var(--shadow);padding:8px}
+.teamlist .trow{padding:16px 16px;border-radius:17px}
+.teamlist .trow+.trow{border-top:1px solid var(--line)}
+.teamlist .mava{width:44px;height:44px;border-radius:14px;font-size:13.5px}
+.teamlist b{font-size:15.5px}
+.teamlist .doing{font-size:13px}
+
+/* ============ personalize ============ */
+.card{border-radius:24px;padding:27px;background:var(--glass);backdrop-filter:blur(18px);
+ box-shadow:inset 0 0 0 1px var(--glassline),var(--shadow)}
+.persgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.card h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:21px;margin:0 0 5px}
+.card .hint{color:var(--muted);font-size:12.8px;margin:0 0 22px;line-height:1.55}
+.field{margin-bottom:24px}.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:800;font-size:13px;margin-bottom:10px}
+.field .note{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.55}
+.textin{width:100%;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+ outline:0;font-size:15px;font-weight:700;transition:.2s}
+.textin:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:10px 17px;border-radius:12px;border:1px solid var(--line);background:var(--input);
+ font-weight:800;font-size:13px;color:var(--muted);transition:.2s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:linear-gradient(135deg,#ffc15c,#f07f13);color:var(--ink-on-accent);border-color:transparent;
+ box-shadow:0 10px 22px -10px var(--glow)}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.theme{border:2px solid var(--line);border-radius:15px;padding:9px;text-align:left;background:var(--input);transition:.22s}
+.theme:hover{transform:translateY(-2px)}
+.theme.on{border-color:var(--accent);box-shadow:0 12px 24px -14px var(--glow)}
+.theme .sw{height:42px;border-radius:10px;margin-bottom:9px}
+.theme b{font-size:12.5px}
+.slider{margin-bottom:18px}
+.slider .lab{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;font-weight:800;margin-bottom:8px}
+.slider .lab span{color:var(--muted);font-weight:700}
+.slider .val{color:var(--accent);font-family:"JetBrains Mono",monospace}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:99px;
+ background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--chip) var(--p,50%));outline:0;min-height:24px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:21px;border-radius:50%;
+ background:#fff;border:3px solid var(--accent);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:.15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--accent);cursor:pointer}
+.preview{background:var(--input);border:1px dashed var(--line2);border-radius:15px;padding:16px;font-size:13.8px;line-height:1.7}
+
+/* ============ drawer / palette / toast ============ */
+.scrim{position:fixed;inset:0;background:rgba(3,5,12,.58);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:14px;right:14px;height:calc(100dvh - 28px);width:min(384px,calc(100vw - 28px));
+ border-radius:26px;background:var(--glass),var(--panel2);backdrop-filter:blur(24px) saturate(1.25);
+ box-shadow:inset 0 0 0 1px var(--glassline),var(--shadow);
+ transform:translateX(calc(105% + 20px));transition:transform .42s cubic-bezier(.2,.9,.28,1);z-index:55;padding:28px;overflow-y:auto}
+.drawer.open{transform:none}
+.drawer .close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+ border:1px solid var(--line);background:var(--chip);font-size:15px;transition:.2s}
+.drawer .close:hover{transform:rotate(90deg)}
+.drawer h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:27px;margin:16px 0 3px}
+.drawer .role{color:var(--muted);font-size:13px;font-weight:700}
+.drawer p{color:var(--muted);font-size:13.8px;line-height:1.7}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.2px}
+.kv span{color:var(--muted);font-weight:600}.kv b{text-align:right}
+.palette{position:fixed;inset:0;background:rgba(3,5,12,.62);backdrop-filter:blur(6px);display:none;place-items:start center;padding:12vh 16px 0;z-index:70}
+.palette.open{display:grid}
+.palbox{width:min(550px,94vw);border-radius:22px;overflow:hidden;background:var(--glass),var(--panel2);
+ backdrop-filter:blur(24px);box-shadow:inset 0 0 0 1px var(--glassline),var(--shadow);animation:viewIn .3s ease}
+.palbox input{width:100%;background:none;border:0;outline:0;padding:19px 21px;font-size:16.5px;border-bottom:1px solid var(--line)}
+.palitem{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:14px 21px;font-weight:700;font-size:14px;transition:.15s}
+.palitem:hover{background:var(--chip);padding-left:26px}.palitem small{margin-left:auto;color:var(--faint);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ transform:translate(-50%,90px);background:var(--glass),var(--panel2);backdrop-filter:blur(20px);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),var(--shadow);
+ color:var(--text);padding:14px 22px;border-radius:16px;font-weight:800;font-size:13.5px;
+ transition:.42s cubic-bezier(.2,.9,.3,1.15);z-index:80;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@media(min-width:1221px){
+ /* composer lives in the chat column only — never over the team rail */
+ .composerwrap{padding-right:356px}
+}
+@media(max-width:1220px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .teampanel{display:none;position:fixed;top:14px;right:14px;margin:0;height:calc(100dvh - 28px);max-height:none;
+  width:min(336px,calc(100vw - 28px));z-index:55;background:var(--glass),var(--panel2)}
+ .teampanel.open{display:block;animation:railIn .42s cubic-bezier(.2,.9,.28,1)}
+ @keyframes railIn{from{transform:translateX(calc(105% + 20px))}to{transform:none}}
+ .persgrid{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .side{flex-direction:row;align-items:center;padding:12px 14px;overflow-x:auto;gap:2px}
+ .brand{padding:0 8px 0 0}.brand p,.sidefoot{display:none}.brand h1{font-size:20px}
+ .orbwrap{width:42px;height:42px}
+ .nav{width:auto;padding:10px}.nav span.lbl{display:none}.nav .bdg{display:none}.nav.on::before{display:none}
+ .topbar{padding:8px 16px 2px;gap:8px}.topbar .sub{display:none}.topbar h2{font-size:19px}
+ .searchbtn{width:auto;padding:0 12px}.searchbtn .stx,.searchbtn kbd{display:none}
+ #clock{display:none}
+ .hero{padding-top:22px}.orbwrap.hero{width:96px;height:96px}
+ .chatcol{padding:24px 18px 18px;gap:24px}
+ .composerwrap{padding-left:16px;padding-right:16px}
+ .bubble{max-width:100%}.bubble.me{max-width:88%}
+ .page{padding:26px 18px 60px}
+ .themes{grid-template-columns:repeat(2,1fr)}
+ .step{grid-template-columns:29px minmax(0,1fr)}.step .owner{display:none}
+ .plancard{padding:21px 19px}.plancard h3{font-size:23px;max-width:100%}
+ .planactions{display:grid;grid-template-columns:1fr 1fr}
+ .planactions .btn{justify-content:center}
+ .planactions .btn.primary{grid-column:1/-1}
+ .riskgauge svg{width:48px;height:48px}
+}
+</style>
+</head>
+<body data-orb="idle">
+<div class="app">
+ <!-- ===== sidebar ===== -->
+ <aside class="side">
+  <div class="brand">
+   <div class="orbwrap" aria-hidden="true"><div class="orbhalo"></div><div class="ring"></div><div class="ring r2"></div><div class="orb"></div><span class="live"></span></div>
+   <div><h1 data-callname>Saarathi</h1><p>Your lead · online</p></div>
+  </div>
+  <button class="nav on" data-view="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg><span class="lbl">Main Chat</span></button>
+  <button class="nav" data-view="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 7.5v9M8 6l7.5 4.5M8 18l7.5-4.5"/></svg><span class="lbl">Plans</span><span class="bdg" id="planBadge">1 to approve</span></button>
+  <button class="nav" data-view="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/></svg><span class="lbl">Team Status</span></button>
+  <button class="nav" data-view="personalize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg><span class="lbl">Personalize</span></button>
+  <div class="sidefoot">
+   <div class="health"><span class="dot"></span>All systems healthy</div>
+   <div class="userrow"><div class="avatar">SK</div><div><b>Saurav</b><span>Client VDI · Pune</span></div></div>
+  </div>
+ </aside>
+
+ <!-- ===== main ===== -->
+ <div class="main">
+  <header class="topbar">
+   <h2 id="viewTitle">Main Chat</h2>
+   <span class="sub" id="viewSub">Sirf Saarathi se baat karo — team ko wo sambhalega</span>
+   <span class="sp"></span>
+   <button class="searchbtn" id="searchBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="stx">Search…</span><kbd>Ctrl K</kbd></button>
+   <span class="pill mono" id="clock">--:-- IST</span>
+   <button class="btn sm" id="teamToggle">Team</button>
+  </header>
+
+  <div class="workspace">
+   <div class="scroll" id="scroll">
+
+    <!-- ===== MAIN CHAT ===== -->
+    <section class="view on" id="view-chat">
+     <div class="hero">
+      <div class="orbwrap hero" aria-hidden="true"><div class="orbhalo"></div><div class="ring"></div><div class="ring r2"></div><div class="orb"></div></div>
+      <h2 id="heroGreet">Namaste, <em>Saurav.</em></h2>
+      <p>Main <span data-callname>Saarathi</span>, aapka lead. Aap sirf mujhse baat karo — Saathi, Sakshi aur baaki team ko main internally coordinate karke aapko report karunga.</p>
+      <span class="orbstate"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="orbStateText">Online · ek plan aapke approval ka wait kar raha hai</span></span>
+     </div>
+     <div class="chatcol" id="chatcol"></div>
+    </section>
+
+    <!-- ===== PLANS ===== -->
+    <section class="view" id="view-plans">
+     <div class="page">
+      <h3 class="big">Plans &amp; <em>approvals</em></h3>
+      <p class="lede">Har kaam pehle plan banta hai. <span data-callname>Saarathi</span> analyze karke pura plan dikhata hai — aap approve karo, tabhi team start karti hai. Yahi plan main chat me bhi hai.</p>
+      <div id="planDetail"></div>
+     </div>
+    </section>
+
+    <!-- ===== TEAM STATUS ===== -->
+    <section class="view" id="view-team">
+     <div class="page">
+      <h3 class="big">Team <em>status</em></h3>
+      <p class="lede">Ye team <span data-callname>Saarathi</span> ke peeche kaam karti hai. Aapko kisi se alag baat karne ki zaroorat nahi — <span data-callname>Saarathi</span> internally sabse coordinate karke aapko report karta hai. Kisi par click karo toh detail khul jayegi.</p>
+      <div class="teamlist" id="teamList"></div>
+     </div>
+    </section>
+
+    <!-- ===== PERSONALIZE ===== -->
+    <section class="view" id="view-personalize">
+     <div class="page wide">
+      <h3 class="big">Make it <em>yours</em></h3>
+      <p class="lede">Changes turant pure app me apply hote hain — try karke dekho.</p>
+      <div class="persgrid">
+       <div class="card">
+        <h3><span data-callname>Saarathi</span>, your way</h3>
+        <p class="hint">Naam, bhasha aur theme — bas itna hi.</p>
+        <div class="field"><label>Apne lead ko kya bulaoge?</label>
+         <input class="textin" id="callName" value="Saarathi" maxlength="24"/>
+         <div class="note">Default <b>Saarathi</b> hai. Naam badalte hi har jagah update ho jayega.</div></div>
+        <div class="field"><label>Language</label>
+         <div class="seg" id="langSeg">
+          <button data-lang="Match me" class="on">Match me</button><button data-lang="English">English</button>
+          <button data-lang="Hinglish">Hinglish</button><button data-lang="हिन्दी">हिन्दी</button>
+         </div>
+         <div class="note">Voice hamesha aapki natural Hindi, Hinglish aur English samjhega.</div></div>
+        <div class="field"><label>Theme</label>
+         <div class="themes" id="themes">
+          <button class="theme on" data-theme-pick="midnight"><div class="sw" style="background:radial-gradient(circle at 70% 20%,#ffb03a,#0d1322 62%)"></div><b>Midnight</b></button>
+          <button class="theme" data-theme-pick="daylight"><div class="sw" style="background:radial-gradient(circle at 70% 20%,#ffb03a,#ffffff 62%)"></div><b>Daylight</b></button>
+          <button class="theme" data-theme-pick="ocean"><div class="sw" style="background:radial-gradient(circle at 70% 20%,#2fd4ee,#0b2432 62%)"></div><b>Ocean</b></button>
+          <button class="theme" data-theme-pick="ember"><div class="sw" style="background:radial-gradient(circle at 70% 20%,#fb843c,#261713 62%)"></div><b>Ember</b></button>
+         </div></div>
+       </div>
+       <div class="card">
+        <h3>Personality</h3>
+        <p class="hint">Sirf sliders — koi complicated settings nahi. Puri team par apply hota hai.</p>
+        <div id="sliders"></div>
+        <label style="font-weight:800;font-size:13px;display:block;margin:6px 0 9px">Live preview</label>
+        <div class="preview" id="persPreview"></div>
+        <button class="btn primary" style="margin-top:16px;width:100%;justify-content:center" id="savePers">Save personalization</button>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+
+   <!-- ===== slim team status panel ===== -->
+   <aside class="teampanel" id="teamPanel">
+    <h4>Team behind <span data-callname>Saarathi</span></h4>
+    <p class="note"><span data-callname>Saarathi</span> internally inse coordinate karta hai. Aapko sirf usi se baat karni hai.</p>
+    <div id="teamPanelList"></div>
+    <div class="panelstats">
+     <div class="pstat">Quality score <b>91/100</b><div class="bar"><i style="width:91%"></i></div></div>
+     <div class="pstat">Tokens this week <b>1.24M / 2M</b><div class="bar"><i style="width:62%"></i></div></div>
+    </div>
+   </aside>
+  </div>
+
+  <div class="composerwrap" id="composerWrap">
+   <div class="composer">
+    <div class="chips" id="quickChips">
+     <button class="chipbtn" data-quick="Status kya hai abhi?">Status kya hai?</button>
+     <button class="chipbtn" data-quick="MIM dashboard slow hai, fix karo">“MIM dashboard slow hai”</button>
+     <button class="chipbtn" data-quick="Is week ki release notes banao">Release notes banao</button>
+    </div>
+    <div class="composerbox">
+     <button class="mic" id="micBtn" aria-label="Voice input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+     <textarea id="composer" rows="1" placeholder="Saarathi ko bolo… Hindi, Hinglish ya English"></textarea>
+     <button class="btn primary sendbtn" id="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+    <p class="composernote">Pehle analysis, phir pura plan — kaam sirf <b>aapke approval</b> ke baad shuru hoga.</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Details"></aside>
+<div class="palette" id="palette"><div class="palbox">
+ <input id="palInput" placeholder="Jump to…"/>
+ <div id="palItems"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var toastT;function toast(m){var t=$("#toast");t.innerHTML=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3400)}
+function callName(){return $("#callName").value.trim()||"Saarathi"}
+
+/* orb presence states: idle / thinking / listening / running */
+function setOrb(state,text){
+ document.body.dataset.orb=state;
+ if(text)$("#orbStateText").textContent=text;
+}
+
+/* ---------- data: team behind Saarathi (status only) ---------- */
+var MEMBERS=[
+ {id:"saathi",name:"Saathi",role:"Developer",color:"linear-gradient(135deg,#5eead4,#0ea5e9)",ini:"St",status:"busy",doing:"MIM API client refactor kar raha hai",model:"Code strong",score:92,desc:"Features banata hai, bugs fix karta hai, documents aur visualisations bhi. Saarathi use kaam assign karta hai aur progress aapko report karta hai."},
+ {id:"sakshi",name:"Sakshi",role:"Tester",color:"linear-gradient(135deg,#f9a8d4,#a78bfa)",ini:"Sk",status:"busy",doing:"Regression suite · 68%",model:"Code fast",score:89,desc:"Sab kuch end-to-end test karti hai. Jo plan aapke approval ke liye ready hai, wo uske runs ko ~4× faster karega."},
+ {id:"rachna",name:"Rachna",role:"Docs & visuals · on-demand",color:"linear-gradient(135deg,#fde68a,#f59e0b)",ini:"Ra",status:"ondemand",doing:"So rahi hai — sirf bulane par jagti hai",model:"Creative",score:93,desc:"Documents, diagrams aur presentations. Strictly on-demand: apne aap kabhi nahi chalti, Saarathi hi use bulata hai."},
+ {id:"prahari",name:"Prahari",role:"Monitoring & alerts",color:"linear-gradient(135deg,#86efac,#16a34a)",ini:"Pr",status:"busy",doing:"OpenShift watch kar raha hai · sab green",model:"Fast",score:96,desc:"OpenShift, Jenkins, Sonar aur Snyk par nazar rakhta hai. Kuch gadbad ho toh Saarathi aapko plan ke saath batata hai."},
+ {id:"dhruv",name:"Dhruv",role:"Deployment",color:"linear-gradient(135deg,#93c5fd,#6366f1)",ini:"Dh",status:"idle",doing:"Ready hai · last deploy clean tha",model:"Code careful",score:95,desc:"Build, release aur rollback sambhalta hai. Har deploy gate pehle aapke paas aata hai."},
+ {id:"smriti",name:"Smriti",role:"Memory",color:"linear-gradient(135deg,#c4b5fd,#ec4899)",ini:"Sm",status:"idle",doing:"Aaj 12 nayi learnings index ki",model:"Retrieval",score:97,desc:"Aapke projects, decisions aur preferences yaad rakhti hai — 35+ MIM projects ke across."},
+ {id:"anvesh",name:"Anvesh",role:"Investigator · read-only",color:"linear-gradient(135deg,#fca5a5,#ef4444)",ini:"An",status:"ondemand",doing:"Root-cause hunts ke liye available",model:"Deep · read-only",score:91,desc:"Logs aur code me gehrai se root cause dhundta hai. Read-only by design — kuch change kar hi nahi sakta."}
+];
+function byId(id){return MEMBERS.filter(function(m){return m.id===id})[0]}
+
+var STEPS=[
+ {t:"Current test config ka snapshot",d:"Aaj ki exact Sakshi configuration save — rollback kabhi bhi ek click me.",who:"Dhruv",time:"2 min",state:"todo"},
+ {t:"Tests ko parallel chalana",d:"Independent suites 3 Sakshi instances par, ek serial queue ki jagah.",who:"Saathi",time:"15 min",state:"todo"},
+ {t:"Shared test-data factory",d:"Mock data ek baar bane, har run aur project me reuse ho.",who:"Saathi + Sakshi",time:"12 min",state:"todo"},
+ {t:"Runs ke beech cache bachana",d:"Warmed caches VDI par rahenge, cold starts khatm.",who:"Dhruv",time:"5 min",state:"todo"},
+ {t:"Verify: full regression + timing",d:"Before/after compare. Target: 38 min → 10 min se kam, scorecard ≥ 90.",who:"Sakshi",time:"8 min",state:"todo"},
+ {t:"Deploy gate — aapka approval",d:"Kuch live nahi jayega jab tak aap yahan approve na karo. Phir Prahari 30 min watch karega.",who:"Aap + Dhruv",time:"—",state:"todo"}
+];
+var plan={status:"waiting",risk:18,eta:"~42 min",note:"",stepIdx:-1};
+
+/* ---------- navigation ---------- */
+var TITLES={chat:["Main Chat","Sirf Saarathi se baat karo — team ko wo sambhalega"],plans:["Plans","Analyze → plan → aapka approval → autonomous kaam"],team:["Team Status","Saarathi ke peeche kaam karti team"],personalize:["Personalize","Naam, bhasha, theme aur personality"]};
+function goto(v){
+ $$(".view").forEach(function(x){x.classList.toggle("on",x.id==="view-"+v)});
+ $$(".nav[data-view]").forEach(function(x){x.classList.toggle("on",x.dataset.view===v)});
+ $("#viewTitle").textContent=TITLES[v][0];
+ $("#viewSub").textContent=TITLES[v][1].replace("Saarathi",callName());
+ $("#composerWrap").style.display=v==="chat"?"":"none";
+ $("#scroll").scrollTop=0;
+ closeTeamPanel();
+}
+$$(".nav[data-view]").forEach(function(b){b.onclick=function(){goto(b.dataset.view)}});
+
+/* ---------- clock + greeting (IST) ---------- */
+function tick(){try{$("#clock").textContent=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase()+" IST"}catch(e){}}
+tick();setInterval(tick,30000);
+(function greet(){
+ var h=12;try{h=+new Date().toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Asia/Kolkata"})}catch(e){}
+ var g=h<5?"Itni raat ko bhi, ":h<12?"Suprabhat, ":h<17?"Namaste, ":h<21?"Shubh sandhya, ":"Namaste, ";
+ $("#heroGreet").innerHTML=g+"<em>Saurav.</em>";
+})();
+
+/* ---------- team status (no chat actions anywhere) ---------- */
+function dotCls(s){return s==="busy"?"dot amber":s==="idle"?"dot":"dot grey"}
+function memberRow(m){
+ return '<button class="trow" data-member="'+m.id+'"><span class="mava" style="background:'+m.color+'">'+m.ini+'</span>'+
+ '<span class="tx"><b>'+m.name+' <span class="role">'+m.role+'</span></b><span class="doing">'+esc(m.doing)+'</span></span>'+
+ '<span class="'+dotCls(m.status)+'"></span></button>';
+}
+function renderTeam(){
+ $("#teamPanelList").innerHTML=MEMBERS.map(memberRow).join("");
+ $("#teamList").innerHTML=MEMBERS.map(memberRow).join("");
+ $$("[data-member]").forEach(function(el){el.onclick=function(){openMember(el.dataset.member)}});
+}
+function openMember(id){
+ var m=byId(id);
+ $("#drawer").innerHTML='<button class="close" id="drawerClose" aria-label="Close">✕</button>'+
+ '<div class="mava" style="width:56px;height:56px;border-radius:16px;font-size:17px;background:'+m.color+'">'+m.ini+'</div>'+
+ '<h3>'+m.name+'</h3><div class="role">'+m.role+'</div><p>'+m.desc+'</p>'+
+ '<div class="kv"><span>Status</span><b>'+({busy:"Busy",idle:"Available",ondemand:"On-demand"})[m.status]+'</b></div>'+
+ '<div class="kv"><span>Abhi kya kar raha hai</span><b style="max-width:58%">'+esc(m.doing)+'</b></div>'+
+ '<div class="kv"><span>Model</span><b>'+m.model+'</b></div>'+
+ '<div class="kv"><span>Quality score</span><b>'+m.score+'/100</b></div>'+
+ '<p style="margin-top:18px">'+m.name+' se kuch karwana hai? Bas '+esc(callName())+' ko main chat me bolo — wo internally coordinate karke aapko report karega.</p>'+
+ '<button class="btn primary" style="width:100%;justify-content:center" id="drawerAsk">'+esc(callName())+' ko bolo →</button>';
+ $("#drawer").classList.add("open");$("#scrim").classList.add("open");
+ $("#drawerClose").onclick=closeDrawer;
+ $("#drawerAsk").onclick=function(){closeDrawer();goto("chat");$("#composer").focus()};
+}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#scrim").classList.remove("open");closeTeamPanel()}
+$("#scrim").onclick=closeDrawer;
+function closeTeamPanel(){$("#teamPanel").classList.remove("open");if(!$("#drawer").classList.contains("open"))$("#scrim").classList.remove("open")}
+$("#teamToggle").onclick=function(){
+ var p=$("#teamPanel"),open=p.classList.toggle("open");
+ $("#scrim").classList.toggle("open",open&&window.innerWidth<=1220);
+};
+
+/* ---------- plan card (same card in chat + Plans view) ---------- */
+function planStatusText(){
+ return {
+  waiting:"Aapke decision ka wait ho raha hai — abhi kuch start nahi hua",
+  running:"Approved — team autonomously kaam kar rahi hai. Deploy gate par main wapas aaunga.",
+  gate:"Deploy gate aa gaya — live jaane se pehle aapka go-ahead chahiye",
+  done:"Ho gaya. Sakshi ke test runs ab ~9 min me complete hote hain (pehle 38 min).",
+  rejected:"Aapne reject kiya — kuch start nahi hua. Boliye, dusra tareeka sochta hoon."
+ }[plan.status];
+}
+function gaugeHTML(){
+ var c=2*Math.PI*25,off=c*(1-plan.risk/100);
+ var col=plan.risk<=25?"var(--good)":plan.risk<=50?"var(--warn)":"var(--bad)";
+ return '<div class="riskgauge"><svg viewBox="0 0 58 58" aria-hidden="true">'+
+ '<circle class="track" cx="29" cy="29" r="25"/>'+
+ '<circle class="arc" cx="29" cy="29" r="25" style="stroke:'+col+';stroke-dasharray:'+c.toFixed(1)+';stroke-dashoffset:'+off.toFixed(1)+'"/></svg>'+
+ '<span><b>'+plan.risk+'</b><span>Risk / 100</span></span></div>';
+}
+function planCardHTML(full){
+ var done=STEPS.filter(function(s){return s.state==="done"}).length;
+ var pct=Math.round(done/STEPS.length*100);
+ var steps=STEPS.map(function(s,i){
+  return '<div class="step '+s.state+'"><span class="n">'+(s.state==="done"?"✓":i+1)+'</span>'+
+  '<span><b>'+s.t+'</b>'+(full?'<p>'+s.d+'</p>':"")+'</span>'+
+  '<span class="owner">'+s.who+' · '+s.time+'</span></div>';
+ }).join("");
+ var actions="";
+ if(plan.status==="waiting"){
+  actions='<div class="planactions"><button class="btn primary" data-plan="approve">✓ Approve &amp; start</button>'+
+  '<button class="btn" data-plan="modify">✎ Modify</button>'+
+  '<button class="btn teal" data-plan="discuss">Discuss</button>'+
+  '<button class="btn danger" data-plan="reject">✕ Reject</button></div>';
+ }else if(plan.status==="gate"){
+  actions='<div class="planactions"><button class="btn primary" data-plan="deploy">✓ Deploy approve karo</button>'+
+  '<button class="btn" data-plan="hold">Abhi ruko</button></div>';
+ }else if(plan.status==="rejected"){
+  actions='<div class="planactions"><button class="btn primary" data-plan="replan">Naya plan banao</button></div>';
+ }
+ return '<div class="plancard">'+
+  '<div class="kicker"><span class="tag acc">WORKING PLAN</span><span class="tag good">Read-only analysis done</span>'+gaugeHTML()+'</div>'+
+  '<h3>Sakshi ke slow test runs fix karna</h3>'+
+  '<p class="why">Aapne kaha tha: <i>“Sakshi bahut slow hai.”</i> Maine logs, config aur past runs check kiye — <b>abhi kuch change nahi kiya</b>. Root cause mila: tests serial chalte hain aur mock data har run me dobara banta hai.'+(plan.note?' <b style="color:var(--accent)">'+esc(plan.note)+'</b>':"")+'</p>'+
+  '<div class="planfacts"><span class="tag">⏱ '+plan.eta+'</span><span class="tag">Team: Saathi, Sakshi, Dhruv</span><span class="tag good">Rollback ready</span><span class="tag warn">1 deploy gate — aapke paas aayega</span></div>'+
+  '<div class="steps">'+steps+'</div>'+
+  (plan.status==="running"||plan.status==="gate"||plan.status==="done"
+    ?'<div class="progresswrap"><div class="lab"><span>Progress</span><span>'+done+' / '+STEPS.length+' steps</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>':"")+
+  '<button class="btn sm" style="margin-top:15px" data-plan="details">Alternatives, testing &amp; rollback dekho</button>'+
+  '<div class="details"><b>Alternatives soche gaye:</b><br>• Badi machine / zyada RAM — 2 din, risk 30, serial execution fix nahi hota. Reject kiya.<br>• Test coverage kam karna — 1 ghanta, risk 64, safety net kamzor. Main recommend nahi karta.<br><br><b>Verify kaise hoga:</b> full regression, parallel vs serial timing compare, Sakshi ka scorecard ≥ 90, deploy ke baad Prahari 30 min error rate watch karega.<br><b>Gadbad ho toh:</b> step 1 ke snapshot se ek-click rollback. Production data kahin touch nahi hota.</div>'+
+  '<div class="planstatus '+plan.status+'"><span class="sdot"></span><span>'+planStatusText()+'</span></div>'+actions+'</div>';
+}
+function renderPlans(){
+ $("#chatPlan").innerHTML=planCardHTML(false);
+ $("#planDetail").innerHTML=planCardHTML(true);
+ $("#planBadge").style.display=plan.status==="waiting"?"":"none";
+ $$("[data-plan]").forEach(function(b){b.onclick=function(){planAction(b.dataset.plan,b)}});
+}
+var progressTimer=null;
+function planAction(act,btn){
+ if(act==="details"){
+  var d=btn.parentElement.querySelector(".details");d.classList.toggle("open");
+  btn.textContent=d.classList.contains("open")?"Details chhupao":"Alternatives, testing & rollback dekho";return;
+ }
+ if(act==="approve"){
+  plan.status="running";plan.stepIdx=0;renderPlans();
+  setOrb("running","Team kaam kar rahi hai · deploy gate par main wapas aaunga");
+  addMsg("them","Approve ho gaya, Saurav. Maine Saathi, Sakshi aur Dhruv ko kaam baant diya hai — wo autonomously kaam karenge, aapko beech me kuch karne ki zaroorat nahi. Deploy gate par main wapas aaunga.");
+  toast("Plan approved — "+esc(callName())+" ki team ne start kar diya");
+  setDoing("saathi","busy","Sakshi ke tests parallel kar raha hai");
+  setDoing("dhruv","busy","Test config ka snapshot le raha hai");
+  clearInterval(progressTimer);
+  progressTimer=setInterval(advanceStep,2800);
+ }
+ if(act==="modify"){
+  goto("chat");
+  addMsg("them","Bilkul, plan badal dete hain. Kaisa change chahiye? Ek tap me choose karo — main plan update karke dobara approval ke liye dikhaunga. Tab tak kuch start nahi hoga.",
+   [["Faster karo","primary"],["Aur safer karo",""],["Scope chhota karo",""]]);
+ }
+ if(act==="discuss"){
+  goto("chat");
+  addMsg("them","Haan Saurav, bolo — plan ke kis hisse par doubt hai? Step, time, risk… jo bologe, main samjhaunga ya plan update kar dunga.");
+  $("#composer").focus();
+ }
+ if(act==="reject"){
+  plan.status="rejected";renderPlans();
+  setOrb("idle","Online · aapke agle task ka wait kar raha hoon");
+  addMsg("them","Theek hai, plan reject kar diya. Kuch start nahi hua tha, toh kuch undo bhi nahi karna. Jab chaho, naya tareeka soch lenge.");
+ }
+ if(act==="replan"){
+  plan.status="waiting";plan.note="";plan.risk=18;plan.eta="~42 min";
+  STEPS.forEach(function(s){s.state="todo"});renderPlans();
+  setOrb("idle","Online · ek plan aapke approval ka wait kar raha hai");
+  addMsg("them","Naya plan ready hai, Saurav — wahi card upar update ho gaya. Dekh lo, approve karoge tabhi start hoga.");
+ }
+ if(act==="deploy"){
+  STEPS[5].state="done";plan.status="done";renderPlans();
+  setOrb("idle","Online · Sakshi ab ~4× faster hai");
+  setDoing("sakshi","idle","Regression fast mode me · 9 min");
+  setDoing("saathi","busy","MIM API client refactor kar raha hai");
+  setDoing("dhruv","idle","Deploy clean · rollback ready rakha hai");
+  addMsg("them","Deploy ho gaya. Sakshi ke test runs ab ~9 minute me complete hote hain, pehle 38 minute lagte the. Prahari agle 30 minute watch karega — kuch gadbad hui toh main turant bataunga. Aur kuch karna hai?",
+   [["Status batao","primary"],["Aaj ka summary do",""]]);
+  toast("Deploy complete — Sakshi ab ~4× faster hai");
+ }
+ if(act==="hold"){
+  addMsg("them","Theek hai, deploy rok diya. Sab kuch ready khada hai — jab bolo, tab live kar dunga. Team ko maine hold par rakh diya hai.");
+  toast("Deploy hold par hai — "+esc(callName())+" aapke signal ka wait karega");
+ }
+}
+function advanceStep(){
+ var i=plan.stepIdx;
+ if(i>0)STEPS[i-1].state="done";
+ if(i>=STEPS.length-1){
+  STEPS[STEPS.length-1].state="run";plan.status="gate";renderPlans();
+  clearInterval(progressTimer);
+  setOrb("idle","Deploy gate · aapka go-ahead chahiye");
+  setDoing("sakshi","idle","Verification pass · 38 → 9 min");
+  setDoing("dhruv","idle","Deploy gate par aapke approval ka wait");
+  addMsg("them","Saurav, kaam deploy gate tak pahunch gaya hai. Verification pass hai: test runs 38 min se 9 min. Live jaane se pehle aapka go-ahead chahiye — upar wale plan card me ek tap me approve kar sakte ho.",
+   [["✓ Deploy approve karo","primary"],["Abhi ruko",""]]);
+  toast("Deploy gate — aapka approval chahiye");
+  return;
+ }
+ STEPS[i].state="run";plan.stepIdx=i+1;renderPlans();
+ if(i===1)setDoing("sakshi","busy","Parallel runs setup me madad kar rahi hai");
+ if(i===4)setDoing("sakshi","busy","Full regression + timing verify kar rahi hai");
+}
+function setDoing(id,status,doing){var m=byId(id);m.status=status;m.doing=doing;renderTeam()}
+
+/* ---------- main chat ---------- */
+function orbSm(){return '<div class="orbwrap sm" aria-hidden="true"><div class="orbhalo"></div><div class="ring"></div><div class="orb"></div></div>'}
+function addMsg(side,text,acts){
+ var col=$("#chatcol"),row=document.createElement("div");
+ if(side==="me"){
+  row.className="msgrow me";
+  row.innerHTML='<div class="bubble me"><p>'+esc(text)+'</p></div>';
+ }else{
+  row.className="msgrow";
+  row.innerHTML=orbSm()+'<div class="bubble them"><div class="who">'+esc(callName())+'</div><p>'+esc(text)+'</p>'+
+   (acts?'<div class="acts">'+acts.map(function(a){return '<button class="btn sm '+(a[1]||"")+'" data-msgact="'+esc(a[0])+'">'+esc(a[0])+'</button>'}).join("")+'</div>':"")+'</div>';
+ }
+ col.appendChild(row);
+ $$("[data-msgact]",row).forEach(function(b){b.onclick=function(){msgAction(b.dataset.msgact)}});
+ scrollChat();
+ return row;
+}
+function scrollChat(){var s=$("#scroll");s.scrollTop=s.scrollHeight}
+function msgAction(a){
+ if(a.indexOf("Deploy approve")>-1){planAction("deploy");return}
+ if(a==="Abhi ruko"){planAction("hold");return}
+ if(a==="Faster karo"||a==="Aur safer karo"||a==="Scope chhota karo"){
+  if(a==="Faster karo"){plan.eta="~28 min";plan.risk=24;plan.note="Update: zyada parallelism, thoda zyada risk (24/100), time ~28 min."}
+  if(a==="Aur safer karo"){plan.eta="~55 min";plan.risk=11;plan.note="Update: extra verification step joda, risk sirf 11/100, time ~55 min."}
+  if(a==="Scope chhota karo"){plan.eta="~20 min";plan.risk=14;plan.note="Update: sirf parallel runs pehle, data factory baad me. Time ~20 min."}
+  plan.status="waiting";renderPlans();
+  addMsg("them","Plan update kar diya. Upar wala card refresh ho gaya hai — naye time aur risk ke saath. Pasand aaye toh approve kar do, main team ko start kar dunga.",
+   [["✓ Approve & start","primary"],["Aur change karo",""]]);
+  scrollChat();return;
+ }
+ if(a.indexOf("Approve")>-1){planAction("approve");return}
+ if(a==="Aur change karo"||a.indexOf("Modify")>-1){planAction("modify");return}
+ if(a.indexOf("plan dikhao")>-1||a.indexOf("Plan phir")>-1){$("#chatPlan").scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(a.indexOf("samjhao")>-1){addMsg("them","Simple hai, Saurav: Sakshi ke tests ek-ek karke chalte hain aur har baar mock data dobara banta hai — isiliye 38 minute lagte hain. Plan me tests parallel honge aur data ek baar banega. Risk kam hai, rollback ready hai, aur deploy se pehle main aapse phir puchunga.",[["✓ Approve & start","primary"],["✎ Modify",""]]);return}
+ if(a.indexOf("Status")>-1){sendMsg("Status kya hai abhi?",true);return}
+ if(a.indexOf("summary")>-1){sendMsg("Aaj ka summary do",true);return}
+ toast("Done — "+esc(a));
+}
+function typingThen(fn){
+ setOrb("thinking",callName()+" soch raha hai…");
+ var row=document.createElement("div");row.className="msgrow";
+ row.innerHTML=orbSm()+'<div class="bubble them"><span class="typing"><i></i><i></i><i></i></span></div>';
+ $("#chatcol").appendChild(row);scrollChat();
+ setTimeout(function(){
+  row.remove();
+  setOrb(plan.status==="running"?"running":"idle",
+   plan.status==="running"?"Team kaam kar rahi hai · deploy gate par main wapas aaunga":
+   plan.status==="waiting"?"Online · ek plan aapke approval ka wait kar raha hai":"Online · aapke agle task ka wait kar raha hoon");
+  fn();
+ },950);
+}
+function sendMsg(text,silent){
+ text=(text||"").trim();if(!text)return;
+ if(!silent)addMsg("me",text);
+ $("#composer").value="";
+ var low=text.toLowerCase();
+ typingThen(function(){
+  if(low.indexOf("status")>-1){
+   var busy=MEMBERS.filter(function(m){return m.status==="busy"});
+   addMsg("them","Status ye hai, Saurav: "+busy.map(function(m){return m.name+" — "+m.doing}).join(" · ")+". Baaki team available ya on-demand hai. Sab mere through chal raha hai, aapko kuch coordinate nahi karna.",
+    plan.status==="waiting"?[["✓ Approve & start","primary"],["Plan phir se dikhao",""]]:[["Aaj ka summary do",""]]);
+  }else if(low.indexOf("summary")>-1||low.indexOf("aaj")>-1){
+   addMsg("them","Aaj ka summary: Sakshi ka regression pass hua (412 tests), Prahari ki taraf se sab green hai, Smriti ne 12 learnings save ki, aur Saathi MIM API refactor par hai. Quality score 91/100 chal raha hai. Kuch aur chahiye toh bas bol do.");
+  }else if(low.indexOf("plan")>-1){
+   addMsg("them","Plan upar card me hai, Saurav — 6 steps, risk "+plan.risk+"/100, "+plan.eta+". Approve karoge tabhi team start karegi.",
+    plan.status==="waiting"?[["✓ Approve & start","primary"],["✎ Modify",""]]:[]);
+   $("#chatPlan").scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+   addMsg("them","Samajh gaya, Saurav. Maine related code, logs aur past kaam read-only check kar liye — kuch change nahi kiya. Main iska pura working plan bana raha hoon: steps, kaunsi team member kya karega, risk score, time aur rollback. Plan yahin chat me card ki tarah aayega, aur aapke approval ke bina kuch start nahi hoga.",
+    [["Theek hai, plan dikhao","primary"],["Pehle aur samjhao",""]]);
+  }
+ });
+}
+$("#sendBtn").onclick=function(){sendMsg($("#composer").value)};
+var composer=$("#composer");
+composer.addEventListener("keydown",function(e){
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMsg(this.value)}
+});
+composer.addEventListener("input",function(){
+ this.style.height="auto";this.style.height=Math.min(this.scrollHeight,130)+"px";
+});
+$$("#quickChips .chipbtn").forEach(function(b){b.onclick=function(){sendMsg(b.dataset.quick)}});
+var rec=false;
+$("#micBtn").onclick=function(){
+ rec=!rec;this.classList.toggle("rec",rec);
+ if(rec){
+  setOrb("listening","Sun raha hoon… boliye, Hindi / Hinglish / English");
+  toast("Sun raha hoon… rokne ke liye mic dobara tap karo");
+  composer.placeholder="Sun raha hoon… “Kal ka build kyun fail hua, pata karo”";
+ }else{
+  composer.placeholder=callName()+" ko bolo… Hindi, Hinglish ya English";
+  sendMsg("Kal ka Jenkins build kyun fail hua, pata karo aur plan dikhao");
+ }
+};
+
+/* initial chat: plan card inside chat (greeting lives in the hero) */
+(function initChat(){
+ var row=document.createElement("div");row.className="msgrow";
+ row.innerHTML=orbSm()+'<div style="flex:1;min-width:0"><div id="chatPlan"></div></div>';
+ $("#chatcol").appendChild(row);
+ addMsg("them","Ye plan aapke approval ke liye ready hai. Upar card me approve, modify ya discuss — jo chaho ek tap me. Bina aapke approval ke kuch start nahi hoga, aur approval ke baad team autonomously kaam karegi.");
+})();
+
+/* ---------- personalize ---------- */
+var SLIDERS=[
+ ["Warmth","Formal","Friendly dost",72],["Directness","Gentle","Seedha point",64],
+ ["Humor","Serious","Halka mazak",38],["Proactiveness","Sirf puche par","Khud suggest kare",78],
+ ["Detail","Short & crisp","Full detail",55],["Speed vs depth","Deep analysis","Fast jawab",60]
+];
+$("#sliders").innerHTML=SLIDERS.map(function(s,i){
+ return '<div class="slider"><div class="lab"><span>'+s[1]+' ← <b style="color:var(--text)">'+s[0]+'</b> → '+s[2]+'</span><span class="val" id="sv'+i+'">'+s[3]+'</span></div><input type="range" min="0" max="100" value="'+s[3]+'" data-slider="'+i+'" style="--p:'+s[3]+'%" aria-label="'+s[0]+'"></div>';
+}).join("");
+function preview(){
+ var v=SLIDERS.map(function(s,i){return +$('[data-slider="'+i+'"]').value});
+ var tone=v[0]>60?"Bro, ":"Saurav, ",humor=v[2]>55?" 😄":"";
+ var detail=v[4]>60?" Root cause: serial runs + mock data rebuild. 6 steps, risk 18/100, rollback ready.":"";
+ $("#persPreview").innerHTML="<b>"+esc(callName())+":</b> "+tone+"plan ready hai"+humor+"."+detail+
+  (v[1]>60?" Approve karo, team turant start karegi.":" Jab ready ho, approve kar dijiye — tabhi start karenge.")+
+  (v[3]>60?" Ek suggestion bhi hai: parallel runs se hafte ke ~3 ghante bachenge.":"");
+}
+$$("[data-slider]").forEach(function(r){r.oninput=function(){this.style.setProperty("--p",this.value+"%");$("#sv"+this.dataset.slider).textContent=this.value;preview()}});
+preview();
+$("#callName").addEventListener("input",function(){
+ var n=callName();
+ $$("[data-callname]").forEach(function(el){el.textContent=n});
+ document.title=n+" — Main Chat";
+ composer.placeholder=n+" ko bolo… Hindi, Hinglish ya English";
+ $("#viewSub").textContent=TITLES[$(".view.on").id.replace("view-","")][1].replace("Saarathi",n);
+ preview();
+});
+$$("#langSeg button").forEach(function(b){b.onclick=function(){
+ $$("#langSeg button").forEach(function(x){x.classList.toggle("on",x===b)});
+ toast("Language: "+b.dataset.lang+" — voice hamesha aapki bhasha samjhega");
+}});
+$$("#themes .theme").forEach(function(b){b.onclick=function(){
+ $$("#themes .theme").forEach(function(x){x.classList.toggle("on",x===b)});
+ document.documentElement.dataset.theme=b.dataset.themePick;
+ toast("Theme applied: "+b.textContent.trim());
+}});
+$("#savePers").onclick=function(){toast("Saved — "+esc(callName())+" ab aapke style me baat karega")};
+
+/* ---------- search palette ---------- */
+var PAL=[["Main Chat — Saarathi se baat karo","view","chat"],["Plans & approvals","view","plans"],["Team Status","view","team"],["Personalize — naam, bhasha, theme, sliders","view","personalize"],["Plan approve karo","act","approve"],["Status pucho","act","status"]];
+function renderPal(q){
+ $("#palItems").innerHTML=PAL.filter(function(p){return p[0].toLowerCase().indexOf((q||"").toLowerCase())>-1})
+ .map(function(p){return '<button class="palitem" data-pal="'+p[1]+':'+p[2]+'">'+esc(p[0].replace("Saarathi",callName()))+'<small>'+(p[1]==="view"?"Open":"Action")+'</small></button>'}).join("")||'<p style="padding:16px 21px;color:var(--muted)">Kuch nahi mila</p>';
+ $$("[data-pal]").forEach(function(b){b.onclick=function(){
+  closePal();var p=b.dataset.pal.split(":");
+  if(p[0]==="view")goto(p[1]);
+  else if(p[1]==="approve"){goto("chat");if(plan.status==="waiting")planAction("approve");else toast("Plan pehle se "+plan.status+" hai")}
+  else{goto("chat");sendMsg("Status kya hai abhi?",true)}
+ }});
+}
+function openPal(){$("#palette").classList.add("open");renderPal("");$("#palInput").value="";setTimeout(function(){$("#palInput").focus()},30)}
+function closePal(){$("#palette").classList.remove("open")}
+$("#searchBtn").onclick=openPal;
+$("#palInput").addEventListener("input",function(){renderPal(this.value)});
+$("#palette").addEventListener("click",function(e){if(e.target===this)closePal()});
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPal()}
+ if(e.key==="Escape"){closePal();closeDrawer()}
+});
+
+renderTeam();
+renderPlans();
+$("#scroll").scrollTop=0; /* land on the hero greeting, not mid-chat */
+</script>
+</body>
+</html>

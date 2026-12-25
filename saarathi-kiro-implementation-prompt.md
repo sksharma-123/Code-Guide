@@ -29,7 +29,7 @@ Then present an implementation plan mapped to actual files/modules, phase by pha
 
 - App name: **Saarathi**.
 - Only for Saurav, on client VDI.
-- Saarathi is Saurav's personal assistant. Saurav talks only to Saarathi by chat + voice.
+- Saarathi is Saurav's personal assistant. Saurav talks only to Saarathi in one main chat by chat + voice; Saarathi internally coordinates team members and reports back.
 - Saarathi must respond **very quickly**: instant acknowledgement, streaming reply, fast lane for local/status/settings/approval answers, background team execution, priority for Saurav's chat/voice, latency measurement.
 - Team: Saathi, Sakshi, Rachna, Prahari, Dhruv, Smriti, Anvesh.
 - Saarathi contains new cloned Saathi and Sakshi for Saurav only.
@@ -40,7 +40,7 @@ Then present an implementation plan mapped to actual files/modules, phase by pha
 - Saarathi may create multiple instances of any member only when existing instance is busy.
 - Maximum 3 instances per member, plus a measured global concurrency limit.
 - Dashboard must show instance counts, who is working on what, status, progress, history, approvals, incidents, latency, and usage.
-- Saarathi auto-approves low-risk work. Saurav approves big things.
+- Discussed tasks: Saarathi analyzes read-only, presents entire working plan in smart interactive UI, starts only after Saurav approves; after approval autonomous execution within approved scope, low-risk sub-steps auto-approved, Saurav approves big/material changes.
 - Git push is **not** an approval gate. Saarathi pushes smartly on its own.
 - Deploy requires Saurav approval.
 - Proactive problems: full auto-fix including push, deploy waits for Saurav.
@@ -58,7 +58,7 @@ Then present an implementation plan mapped to actual files/modules, phase by pha
 ## 3. Team roles
 
 ### Saarathi — Lead / personal assistant
-Single point of contact. Understand intent, answer small things directly, create task graph, assign team, create instances when justified, auto-approve low-risk work, escalate big decisions, triage incidents, track state, report in Saurav's selected language/style. Internal team language English only.
+Only point of contact: one main Saarathi chat/voice; Saarathi internally coordinates team. Understand intent, answer small things directly, analyze discussed task read-only, present entire interactive working plan for Saurav approval before starting, then create task graph, assign team, create instances when justified, auto-approve low-risk sub-steps within approved scope, escalate big/material-change decisions, triage incidents, track state, report in Saurav's selected language/style. Internal team language English only.
 
 ### Saathi — Developer / technical authority
 Coding, review, refactoring, debugging, DB/security/DevOps technical work, MIM Expert internal integration, verify Anvesh evidence, fix Sakshi/Prahari issues, build/test, smart git push, hand to Sakshi/Dhruv. Final technical decision-maker.
@@ -121,7 +121,7 @@ Instance manager must prevent conflicts on same files/branch/environment/DB obje
 ## 6. Workflows to implement
 
 ### Normal task
-Saurav instruction -> instant ack/stream -> task graph -> assign team -> auto-approve low-risk -> Saathi implements -> smart push -> Sakshi tests -> fix loop -> Dhruv prepares deploy if needed -> Saurav approves deploy/big action -> smoke test -> Saarathi reports -> Smriti learns. Rachna only if Saurav asks.
+Saurav discusses task -> instant ack/stream -> read-only analysis -> entire interactive working plan UI -> Saurav approves/modifies/rejects with one-click buttons -> only then task graph/assign team/autonomous execution within approved scope, low-risk sub-steps auto-approved -> Saathi implements -> smart push -> Sakshi tests -> fix loop -> Dhruv prepares deploy if needed -> Saurav approves deploy/big action -> smoke test -> Saarathi reports -> Smriti learns. Rachna only if Saurav asks.
 
 ### Proactive incident
 Prahari detects -> Saarathi deduplicates/triages -> playbook or Anvesh evidence if deep -> Saathi verifies/fixes/pushes -> Sakshi re-tests -> Dhruv prepares deploy -> Saurav approves deploy -> verify recovery -> Smriti records root cause/playbook.
@@ -143,6 +143,7 @@ Implement:
 - Internal team language: English only
 - Voice enable/disable, voice choice/speed/wake method where available
 - Report style
+- Personality sliders only from additional suggestions: tone formal/friendly/bro mode, humor none/light/playful, detail very short/balanced/detailed, Hindi/Hinglish mix English-heavy/balanced/Hindi-heavy, proactive boldness cautious/balanced/bold within existing approval/risk rules; presets Professional/Friendly/Bro Mode/Minimal/Detailed, live preview sample, reset, apply immediately to chat/voice/notifications/briefings/reports; never change accuracy/safety/approval gates/risk/deploy approval/internal team English/evidence truthfulness; Smriti may suggest changes but Saurav approves, no silent personality drift
 - Approval strictness
 - Proactive level
 - Working hours, quiet hours, notifications
@@ -152,7 +153,7 @@ Implement:
 - Auto-fix attempt limit/escalation threshold
 - Deploy windows, temp-env auto-cleanup
 - kiro-cli usage/cost guard and alerts
-- Theme/dashboard layout
+- Decorative personalization (all approved, lightweight/optional/reduced-motion and quiet-hours aware, no heavy 3D/video backgrounds): living Saarathi avatar/orb by state with voice waveform; team member avatars/colors/icons and instance clone badges; themes Midnight/Royal Rath/Minimal White/Matrix Dev/Sunset/Auto day-night plus accent picker/preview; dashboard moods Focus/Command Center/Calm and compact/comfortable density/widget order; animated task graph flow/progress/success/failure; greeting screen with custom call name/date/briefing cards/wallpaper; sound identity chimes for complete/approval/alert/voice with volume/mute; subtle celebrations for deploy/tests/major completion/streaks with intensity control; custom wallpaper/logo/nameplate with reset; ambient status strip for Jenkins/GitLab/OpenShift/Sonar/Snyk health, token ring, latency meter, active instances, pending approvals; font choice/size, rounded/sharp cards, glass/flat/neumorphic style, high contrast; optional seasonal/festival theme; idle/screensaver team-status mode with instant wake; member badges/levels from scorecard; achievement wall for tasks/fixes/deploys/tests/streaks/time saved; animation/sound/celebration/idle controls apply without restart where practical
 - Learned profile view/edit/delete
 - Memory learning on/off/sensitivity
 - Rachna on-demand-only rule visible in settings
@@ -163,11 +164,23 @@ Implement:
 
 ## 8. Approval and safety
 
-Auto-approved: low-risk plans/assignment, read-only investigation/search, scoped code changes, smart git push with safeguards, build/test, known safe playbook steps, incident triage/auto-fix within limits, non-destructive deployment preparation.
+After Saurav approves discussed working plan, auto-approved within approved scope: low-risk sub-steps/assignment, read-only investigation/search, scoped code changes, smart git push with safeguards, build/test, known safe playbook steps, incident triage/auto-fix within limits, non-destructive deployment preparation.
 
 Saurav approval required: deploy, production actions, material OpenShift/Harbor changes, DB writes/DDL, deletions/destructive cleanup, unclear blast radius, repeated auto-fix failure beyond limit.
 
 Approval UI must show what/why/impact/risk/rollback/evidence/recommendation. Silence is not approval.
+
+Approved premium UI design (Saurav approved 2026-12-26; Muse Space `saarathi-ui-design` v3; implement faithfully, do not revert to dense dashboard/tables/activity clutter or direct member chats): premium flagship desktop AI chief-of-staff feel, calm/cinematic/spacious, refined serif display + clean sans typography, ambient dawn-glow/dot-grid/grain, tasteful glass/depth, smooth micro-interactions, speed-first. Large living Saarathi orb logo with halo/orbit rings/breathing glow and idle/listening waveform/thinking/working/waiting-approval/success/alert states; time-aware greeting with custom call name. Minimal sidebar Main Chat/Plans/Team Status/Personalize; center only Saarathi main chat with editorial non-bubble messages, streaming, glowing pill composer with voice/context capture/circular send, inline one-click buttons. Glass working-plan card in chat: goal, risk gauge, timeline steps member/model/status, alternatives, test/rollback, time/token estimate, Approve & start/Modify/Discuss/Reject, live progress, deploy gate. Floating glass slim team-status rail, no member Talk/Voice, details drawer on demand. Plans/approvals clean on demand; Personalize call name/language/themes/personality sliders live preview/decorative controls. Acceptance: desktop visual comparison to approved direction; full discuss-plan-approve-progress-deploy-report flow in main chat; premium/mast, clean, not messy.
+
+Detailed UI implementation for Kiro: open/inspect `saarathi-approved-ui-design.html` beside this prompt first; it is visual source of truth for exact approved app. Extract CSS variables/design tokens, then Angular components SaarathiShell/SidebarNav/TopHealthBar/LivingOrb/HeroGreeting/MainChat/EditorialMessage/TypingIndicator/WorkingPlanCard/RiskGauge/PlanTimelineStep/ApprovalButtons/Composer/TeamStatusRail/MemberDetailDrawer/PlansView/PersonalizeView/Toast. Desktop grid/flex, minimal sidebar, center main chat, floating team rail, drawer details, responsive no overflow. UI state service for view/call name/language/theme/personality/orb state/plan/approvals/team/incidents/toasts; live backend events update UI. Animations are plain CSS/SVG/Angular, no special library: copy/adapt reference keyframes into component SCSS with state classes/data-orb bindings — orb breathe/halo 4.2s, rings spin 10s (thinking 2.6s, orb 1.5s; listening orb .95s/halo 1.1s), waveform wave 1s staggered, viewIn .45s, msgIn .5s, typing blink 1.1s, risk gauge stroke-dashoffset 1s, progress width .9s, running stepPulse 1.7s, railIn/drawer .42s, hover transitions .15-.35s, ambient CSS gradients/dot-grid/grain, transform/opacity only, reduced-motion disables animations, animation toggle, pause when hidden/idle, never block work. Screenshot implemented UI beside reference HTML at same desktop viewport, fix differences, show Saurav; deviations need approval.
+
+Entire app UI interactive enough: no static/dead screens; every meaningful card/row/badge/chart/status light/member/instance/task/approval/incident/memory item/playbook/search result/setting clickable for details/evidence/actions/ask Saarathi. Live in-place updates for progress/streaming/logs/task graph/instances/approvals/incidents/health/token-latency/notifications without manual refresh. Direct actions everywhere: approve/reject/modify, pause/resume/stop/retry/reassign, inspect output/logs/evidence, open related code/log/doc/task, ask Saarathi, copy/export where allowed, undo safe actions. Interactive plan/task graph expand/collapse/zoom-pan/drag-reorder safe steps/add-remove/change owner-model-priority/select phases/dependencies/checkpoints/rollback/approve selected-all. Search/filter/sort/group and saved/pinned views where practical; inline edit/preview/undo for settings/personality/theme/call name/memory/playbooks/plan; contextual one-click buttons plus custom text/voice; tooltips/keyboard/focus/screen-reader/reduced-motion/high-contrast/responsive VDI layouts; interactive empty/loading/error/degraded states with retry/queue/settings/talk actions; instant local response, safe optimistic state, skeleton/streaming, speed-first.
+
+Only Saarathi main chat: Saurav talks only to Saarathi by chat/voice; no direct team-member chats; Saarathi internally coordinates Saathi/Sakshi/Rachna/Prahari/Dhruv/Smriti/Anvesh/instances in English and reports back. UI clean/not messy: main chat center, plan/approval/progress cards inside chat, slim team status, details on demand.
+
+Plan-first interactive working plan: when Saurav discusses a task, Saarathi analyzes properly with read-only inspection only and presents entire working plan in best interactive UI before starting anything; implementation starts only when Saurav approves. Plan UI shows goal/understanding, assumptions/open questions, scope/non-scope, steps/task graph/dependencies/parallel work, member/instance/model assignments, files/services/environments, risk/blast radius, internal approval gates, test/verification, deploy/rollback, time/token estimate, alternatives/trade-offs, recommendation. Editable/interactive: expand details/evidence, add/remove/reorder safe steps, change member/model/priority, approve all/selected phases, modify/discuss/reject/schedule via one-click buttons plus custom text/voice; plan version/diff, approval bound to exact version, stale buttons disabled. After approval, Saarathi/team work autonomously end-to-end within approved scope without re-asking routine covered steps; material deviation/new scope/higher risk/production/DB/destructive/deploy/major approach/cost-time breach/repeated failure requires fresh updated-plan approval. Small direct Q&A needs no plan. Proactive incidents follow existing auto-fix rule unless discussed as a task, then plan-first applies.
+
+One-click approval/suggestion buttons: for every approval, suggestion, recommendation, and bounded-choice question, present tappable named option buttons/cards like Muse so Saurav usually only clicks once instead of typing. Labels state exact action/outcome in his language style; highlight recommended option without preselecting; one click executes safe next step, updates state everywhere, shows selected state, audits option/time/task/result. Always allow custom text/voice reply and voice selection by option name/number. Single-select default; multi-select with Confirm when needed. Buttons consistent across chat, Approvals, dashboard, notifications where allowed, voice companion UI. Disable after selection/expiry/context/risk change with reason and fresh buttons if needed; extra confirm only for irreversible/high-risk accidental-click harm. Suggestions include skip/dismiss/discuss where appropriate and Smriti remembers dismissals to avoid nagging. Keyboard shortcuts/focus/screen-reader labels where practical.
 
 Hard safety rules:
 
@@ -204,7 +217,7 @@ For each phase report: files changed, behavior added, tests run, latency impact,
 ## 10. Acceptance criteria
 
 - Existing current Saathi/Sakshi team behavior unchanged.
-- Saurav talks only to Saarathi; acknowledgement/streaming is very quick and measured.
+- Saurav talks only to Saarathi in main chat; acknowledgement/streaming is very quick and measured.
 - Fast-lane questions avoid heavy kiro-cli calls where possible.
 - Extra instances created only when existing instances busy; max 3/member and global limit enforced.
 - Dashboard accurate and live: instances, tasks, progress, approvals, incidents, latency, usage.
@@ -305,7 +318,7 @@ Do not build Skydive-like screen control. Build voice integration so Saurav can 
 
 Requirements:
 
-- Saurav talks only to Saarathi by voice/chat; internal team communication remains English only.
+- Saurav talks only to Saarathi in one main voice/chat; internal team communication remains English only.
 - English/Hinglish/Hindi/Match-me voice from Personalize Settings. Recognize and use Saurav's chosen custom call name/aliases for Saarathi (default Saarathi) in voice address, wake/activation where feasible, STT custom vocabulary, and spoken self-reference.
 - Push-to-talk; optional wake/activation only if client policy and approved speech services allow.
 - Streaming STT, live transcript, immediate acknowledgement, streaming TTS, interruption/barge-in, correction flow.
