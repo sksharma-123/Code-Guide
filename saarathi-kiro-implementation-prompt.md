@@ -244,3 +244,15 @@ Requirements:
 - Personalize Settings: provider order, token-saver threshold/behavior, reserve capacity, allow/disallow local provider if later approved, per-member default model/provider, degraded/local concurrency, dashboard model-detail visibility.
 - Track per-provider/model success, latency, usage, retry rate, and task type for routing improvement.
 - Phase 0 discovery must report: kiro-cli model selection options, streaming support, token/usage visibility, rate-limit behavior, error signals for exhausted tokens, and any client-approved alternate/local AI options.
+
+---
+
+## 12. Addendum — Must-have powers
+
+Added after Saurav's approval on 25 December 2026. These are required:
+
+1. **Risk/blast-radius score** before auto-approval, smart push, deployment preparation, DB/environment change, or proactive auto-fix. Score files/services/APIs/schema/DB/env/production impact, test coverage/Sakshi result, dependencies, reversibility/rollback, history, uncertainty. Show score, reasons, impact, verification, rollback, approval decision. Low risk flows; high/unclear/production/DB/destructive/weak-rollback goes to Saurav. Git push remains smart/automatic at acceptable risk, not a blanket gate. Deploy remains Saurav-approved.
+2. **Self-evaluation scorecard:** task/auto-fix success and repeats, Sakshi false-failure/flaky/retest rates, latency, token/provider/model usage and success, approval overturns, rollbacks, Saurav corrections. Smriti uses it to improve playbooks/routing/prompts/context. New auto-fix/playbook behavior may start shadow/propose-only and promote only after proven success. Dashboard shows trends/regressions.
+3. **Prompt/playbook versioning:** version member prompts, routing policies, playbooks, skills, templates, runbooks with source/date/reason/diff/evaluation/rollback. Record versions per task. Detect regression after changes and recommend/perform safe rollback under approval rules. No silent prompt changes.
+4. **Test-data/mock-data factory:** shared capability for Sakshi, Saathi, and Rachna simulation. Templates/schemas/seeded deterministic generators/domain rules/API mocks/approved DB seed-cleanup/edge-negative-volume data. Avoid real sensitive/production data unless explicitly approved and masked. Trace data to scenario/task, isolate per parallel Sakshi instance, clean up after testing. Initially implement as shared capability/skill plus deterministic generators, not a separate team member: Sakshi requests, Saathi validates domain rules, Rachna uses mock data only when Saurav asks for simulation. Reconsider dedicated member only if volume/complexity becomes bottleneck.
+5. Later phase: skill library and shadow-mode promotion policy. Nice-to-have only: command palette, dependency/tech-debt hunter beyond Prahari Sonar/Snyk watching, full environment drift/resource optimizer.

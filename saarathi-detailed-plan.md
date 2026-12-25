@@ -842,3 +842,41 @@ Personalize Settings must include model-routing controls:
 - Show/hide model details on dashboard
 
 Smriti/self-evaluation should track per-provider/model success rate, latency, token use, retry rate, and task type so routing improves over time.
+
+---
+
+## 17. Addendum — Must-have powers
+
+Added after Saurav's approval on 25 December 2026.
+
+### 17.1 Risk and blast-radius score
+
+Before auto-approval, smart git push, deployment preparation, database/environment change, or proactive auto-fix, Saarathi must calculate a risk/blast-radius score.
+
+Inputs include files/services/modules touched, API/schema/DB changes, environment, production impact, test coverage and Sakshi result, dependency changes, reversibility/rollback quality, historical failure rate, and uncertainty/confidence.
+
+Output must show score/level, reasons, impacted areas, required verification, rollback plan, and approval decision. Low risk may flow under existing autonomy rules. High risk, unclear blast radius, production/DB/destructive impact, or weak rollback must come to Saurav. Git push remains smart/automatic for acceptable risk; it is not a blanket approval gate. Deploy remains Saurav-approved.
+
+### 17.2 Self-evaluation scorecard
+
+Saarathi must measure team performance continuously: task success, auto-fix success/repeat rate, Sakshi pass/false-failure/flaky rate, retest cycles, response and completion latency, token/provider usage, model/provider success, approval overturn rate, rollback rate, and Saurav corrections.
+
+Smriti uses scorecard evidence to improve playbooks, routing, prompts, and context packs. New auto-fix/playbook behavior may start in shadow/propose-only mode and be promoted to automatic only after proven success under configured thresholds. Dashboard must show scorecard trends and regressions.
+
+### 17.3 Prompt and playbook versioning
+
+Every member prompt, routing policy, playbook, skill, template, and runbook must be versioned with author/source, date, change reason, diff/summary, evaluation result, and rollback to previous version.
+
+A task must record prompt/playbook/policy versions used. Saarathi must detect performance regression after a version change and recommend or perform safe rollback under approval rules. No silent prompt changes.
+
+### 17.4 Test-data and mock-data factory
+
+Saarathi must include a shared **Test-Data Factory** capability for Sakshi, Saathi, and Rachna simulation work.
+
+It should generate safe, repeatable, scenario-specific mock/test data using templates, schemas, seeded deterministic generators, domain rules, API mocks, DB seed/cleanup scripts where approved, edge-case/boundary data, negative cases, and volume data where needed. It must avoid real sensitive/production data unless explicitly approved and safely masked. Generated data must be traceable to scenario/task, isolated per parallel Sakshi instance where needed, and cleanable after testing.
+
+Initial design: this is a shared capability/skill plus deterministic generators, not automatically a separate team member. Sakshi requests data, Saathi validates domain/technical rules, Rachna uses mock data for simulations only when Saurav asks. A dedicated mock-data member should be reconsidered only if data generation volume/complexity becomes a bottleneck.
+
+### 17.5 Later-phase items
+
+Skill library and shadow-mode promotion are important later-phase items; shadow mode is initially a policy within self-evaluation. Command palette, dependency/tech-debt hunter beyond Prahari Sonar/Snyk watching, and full environment drift/resource optimizer are nice-to-have later items, not core plan requirements.
