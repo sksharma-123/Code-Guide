@@ -534,6 +534,7 @@ Dashboard must update live without manual refresh where practical, using existin
 
 Required settings:
 
+- Assistant call name: any name Saurav wants to call Saarathi, default **Saarathi** (see 10.1)
 - Language: English / Hinglish / Hindi / Match me
 - Internal team language: English only, fixed for consistency
 - Voice: enable/disable, voice choice where available, speed, wake/activation method
@@ -556,6 +557,20 @@ Required settings:
 - Speed mode preferences where meaningful, without sacrificing required safeguards
 
 Settings changes must take effect without restarting the app where practical.
+
+### 10.1 Custom assistant call name
+
+Saurav must be able to call Saarathi by any name he wants, changed anytime from Personalize Settings. Default remains **Saarathi**; examples he may choose include Rex, Bandhu, or any other name.
+
+Requirements:
+
+- Settings fields: primary call name, optional additional aliases, and optional pronunciation/spelling variants in English, Hindi, and Hinglish.
+- The chosen call name applies immediately, without restart, to app header/title where practical, chat identity, voice wake/address recognition, Saarathi self-reference, notifications, morning briefing/evening wrap, approvals, and spoken replies.
+- Voice/STT custom vocabulary must bias recognition toward the chosen name and aliases, including Saurav's natural pronunciation; Smriti learns pronunciation/transcript corrections for the name.
+- Provide preview/test: Saurav can type or speak the name, hear how Saarathi will pronounce/respond, and confirm recognition before saving.
+- Warn if chosen name is too similar to a team member name (for example Saathi/Sakshi) or common technical words, because voice confusion may increase; Saurav may still keep it.
+- Reset to Saarathi anytime. Changing call name must not rename internal code, prompts, team structure, memory, playbooks, task history, or audit records; internal identity remains Saarathi, display/address name is personalized.
+- Acceptance test: set call name to Rex, then Bandhu, then reset to Saarathi; chat, dashboard, notifications, and voice recognition/self-reference update correctly each time without restart or data loss.
 
 ---
 
@@ -959,6 +974,7 @@ Saurav decided to leave Skydive-like screen control and build voice integration 
 
 - Saurav talks only to Saarathi by voice or chat; Saarathi commands team internally in English.
 - Voice supports English, Hinglish, Hindi, and Match-me from Personalize Settings.
+- Saurav can address Saarathi by his chosen custom call name/aliases from Personalize Settings (default Saarathi); voice recognition and self-reference must use that name.
 - Push-to-talk and optional wake/activation method subject to client VDI policy and available approved speech services.
 - Streaming speech-to-text with live transcript, immediate acknowledgement, streaming text-to-speech response, and interruption/barge-in so Saurav can stop/correct Saarathi mid-sentence.
 - Simple spoken prompt must trigger north-star behavior: intent understanding, end-to-end team execution, quick completion, concise spoken outcome.
@@ -1003,7 +1019,7 @@ Final scope includes:
 - Separate Saarathi app only for Saurav on client VDI, connected to existing app; existing team Saathi/Sakshi untouched.
 - Saarathi lead/personal assistant; Saathi, Sakshi, Rachna, Prahari, Dhruv, Smriti, Anvesh; max 3 instances per member, only when busy.
 - Simple prompt -> intent understanding -> end-to-end execution -> quick verified outcome; Saurav does almost nothing.
-- Chat + voice integration; English/Hinglish/Hindi/Match-me for Saurav, English internally.
+- Chat + voice integration; English/Hinglish/Hindi/Match-me for Saurav, English internally; custom assistant call-name setting so Saurav can call Saarathi by any name he wants, default Saarathi.
 - Speed-first fast lane, streaming, priority, compact context, latency measurement.
 - Model Provider Layer with per-task model assignment, token-saver and degraded modes; no Ollama assumption.
 - Risk/blast-radius score, self-evaluation scorecard, prompt/playbook versioning, test-data/mock-data factory.

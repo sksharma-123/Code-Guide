@@ -138,6 +138,7 @@ Morning briefing and evening wrap according to Personalize Settings: incidents, 
 
 Implement:
 
+- Assistant call name: any name Saurav wants to call Saarathi, default Saarathi; optional aliases and English/Hindi/Hinglish pronunciation/spelling variants; preview/test voice recognition and pronunciation; warn on similarity to Saathi/Sakshi/team or technical words; reset to Saarathi; applies immediately without restart to UI/chat/voice wake-address/self-reference/notifications/briefings/approvals; internal identity/code/prompts/memory/history remain Saarathi
 - Language: English / Hinglish / Hindi / Match me
 - Internal team language: English only
 - Voice enable/disable, voice choice/speed/wake method where available
@@ -305,7 +306,7 @@ Do not build Skydive-like screen control. Build voice integration so Saurav can 
 Requirements:
 
 - Saurav talks only to Saarathi by voice/chat; internal team communication remains English only.
-- English/Hinglish/Hindi/Match-me voice from Personalize Settings.
+- English/Hinglish/Hindi/Match-me voice from Personalize Settings. Recognize and use Saurav's chosen custom call name/aliases for Saarathi (default Saarathi) in voice address, wake/activation where feasible, STT custom vocabulary, and spoken self-reference.
 - Push-to-talk; optional wake/activation only if client policy and approved speech services allow.
 - Streaming STT, live transcript, immediate acknowledgement, streaming TTS, interruption/barge-in, correction flow.
 - Simple spoken prompt triggers north-star end-to-end execution and concise spoken outcome.
