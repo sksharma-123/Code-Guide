@@ -277,3 +277,21 @@ Implement per-member learning loops:
 Instances share approved learnings via Smriti/playbooks; task context stays isolated. Capture outcome, Saurav corrections, success/failure, latency, token/model use, risk accuracy, reusable lesson per meaningful task. Convert lessons to memory/playbook/template/routing/test-data/prompt change only with evidence. Measure adaptation with self-evaluation scorecard; promote learning changes after evaluation/shadow success where risk warrants; version and rollback prompts/playbooks/policies.
 
 Guardrails: no silent behavior drift; major autonomy/approval/safety/personality changes need Saurav approval; separate explicit instruction from inference with source/date/confidence; Saurav can view/correct/delete/disable learnings; never store secrets or self-expand permissions; corrections override older learnings immediately; rollback on regression.
+
+---
+
+## 14. North star — Simple prompt, complete outcome
+
+Added after Saurav's instruction on 25 December 2026. This is the acceptance test for every phase:
+
+Saurav gives a simple prompt; Saarathi understands what he actually wants; team does everything; task completes quickly; Saurav does almost nothing.
+
+Requirements:
+
+- Infer intent from simple/incomplete prompts using chat context, Smriti profile/project memory, dashboard/task state, code/integration evidence, past decisions, learned preferences.
+- Fill obvious gaps with sensible defaults. Ask only for consequential ambiguity: unclear business outcome, high risk, production/DB/destructive action, deploy approval, conflicting instructions, undiscoverable missing information. Ask one focused question with recommendation.
+- Saarathi owns decomposition, member/instance/model assignment, parallel execution, verification, failure recovery, smart push, test/re-test loop, deployment preparation, status, final report. Saurav must not coordinate members, repeat context, chase status, or manually connect steps.
+- Low-risk auto-approve/flow; big/risky to Saurav with evidence/risk/recommendation/rollback; deploy Saurav-approved; Rachna on-demand only; Anvesh read-only/deep only.
+- Immediate acknowledgement, streaming progress, chat/voice priority, safe parallelism, fast lane/cache/playbooks/token-saver routing, concise outcome-first report.
+- Acceptance examples: "Fix Jenkins failure", "Test this change", "Deploy to temp", "Why is pod crashing?" must each become complete end-to-end workflows with verification and only necessary Saurav decision.
+- Measure success by fewer Saurav prompts/questions/manual steps per completed task, faster completion, high first-time success, low correction/rollback rate in self-evaluation scorecard.

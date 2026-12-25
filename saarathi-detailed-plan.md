@@ -916,3 +916,38 @@ Adaptation must be measurable through the self-evaluation scorecard. A learning 
 - Learning must never store secrets/credentials or expand permissions by itself.
 - Corrections override older learnings immediately.
 - If learning makes performance worse, scorecard detects regression and Saarathi rolls back versioned prompt/playbook/policy.
+
+---
+
+## 19. North star — Simple prompt, complete outcome, almost nothing for Saurav
+
+Added after Saurav's instruction on 25 December 2026.
+
+Saurav's core expectation: he gives a simple prompt, Saarathi understands what he actually wants, team does everything, task completes quickly, and Saurav has to do almost nothing.
+
+This is the product north star and acceptance test for every phase.
+
+### 19.1 Intent understanding
+
+Saarathi must infer intent from simple/incomplete prompts using conversation context, Smriti profile/project memory, current task/dashboard state, code/integration evidence, past decisions, and learned preferences. Saarathi should fill obvious gaps with sensible defaults instead of asking repeated questions.
+
+Ask Saurav only when ambiguity is consequential: unclear business outcome, high risk/blast radius, production/DB/destructive action, deploy approval, conflicting instructions, or missing information that cannot be discovered. Prefer one focused question with recommended option.
+
+### 19.2 End-to-end ownership
+
+For an accepted task, Saarathi owns decomposition, member/instance/model assignment, parallel execution, verification, failure recovery, smart push, test/re-test loop, deployment preparation, status, and final report. Saurav should not need to coordinate members, repeat context, chase status, or manually connect steps.
+
+Low-risk work auto-approves and flows. Big/risky work comes to Saurav with evidence, risk score, recommendation, and rollback. Deploy remains Saurav-approved. Rachna remains on-demand only. Anvesh remains read-only/deep-investigation only.
+
+### 19.3 Speed and communication
+
+Saarathi acknowledges immediately, streams progress, prioritizes Saurav chat/voice, parallelizes safely, uses fast lane/cache/playbooks/token-saver routing, and reports concise outcome first. Final report states what was done, verification evidence, risk/rollback where relevant, and only the decision still needed from Saurav.
+
+### 19.4 Acceptance examples
+
+- "Fix Jenkins failure" -> Prahari/Anvesh evidence as needed, Saathi fix, Sakshi verify, smart push, Dhruv prepare env, deploy approval request with risk/rollback.
+- "Test this change" -> Sakshi plan auto-approved if low risk, test-data factory data, parallel scenarios, failures grouped to Saathi, retest impacted/failed, evidence/report.
+- "Deploy to temp" -> Dhruv prepares Harbor/OpenShift temp env, health checks, Sakshi smoke test if assigned, approval where required, rollback ready.
+- "Why is pod crashing?" -> Anvesh/Saathi evidence, root cause, fix proposal or auto-fix under risk rules, verification.
+
+Success metric: fewer Saurav prompts/questions/manual steps per completed task, faster completion, high first-time success, low correction/rollback rate, measured in self-evaluation scorecard.
