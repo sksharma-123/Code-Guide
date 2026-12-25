@@ -256,3 +256,24 @@ Added after Saurav's approval on 25 December 2026. These are required:
 3. **Prompt/playbook versioning:** version member prompts, routing policies, playbooks, skills, templates, runbooks with source/date/reason/diff/evaluation/rollback. Record versions per task. Detect regression after changes and recommend/perform safe rollback under approval rules. No silent prompt changes.
 4. **Test-data/mock-data factory:** shared capability for Sakshi, Saathi, and Rachna simulation. Templates/schemas/seeded deterministic generators/domain rules/API mocks/approved DB seed-cleanup/edge-negative-volume data. Avoid real sensitive/production data unless explicitly approved and masked. Trace data to scenario/task, isolate per parallel Sakshi instance, clean up after testing. Initially implement as shared capability/skill plus deterministic generators, not a separate team member: Sakshi requests, Saathi validates domain rules, Rachna uses mock data only when Saurav asks for simulation. Reconsider dedicated member only if volume/complexity becomes bottleneck.
 5. Later phase: skill library and shadow-mode promotion policy. Nice-to-have only: command palette, dependency/tech-debt hunter beyond Prahari Sonar/Snyk watching, full environment drift/resource optimizer.
+
+---
+
+## 13. Addendum — Learning and adaptive team
+
+Added after Saurav's instruction on 25 December 2026. Required: **all team members must be smart enough to learn and be adaptive.** Smriti curates shared memory, but learning is not only Smriti's job.
+
+Implement per-member learning loops:
+
+- Saarathi: Saurav style/language/approvals/report detail/priorities/routing/model/instance scaling/ask-vs-act.
+- Saathi: codebase/MIM patterns, fix/review/build lessons, coding preferences, rework causes.
+- Sakshi: flaky/false-failure/selector/timing patterns, evidence level, test-data templates, impacted scenarios, speed bottlenecks.
+- Rachna: document/visualisation/simulation style and templates; still on-demand only.
+- Prahari: normal vs abnormal signals, flaky jobs, thresholds, deduplication, prediction accuracy, valued alerts.
+- Dhruv: Harbor/OpenShift config/deployment failure/environment template/cleanup/rollback lessons.
+- Smriti: memory quality, confidence calibration, stale detection, context-pack usefulness.
+- Anvesh: investigation paths/evidence quality/confirmed-rejected hypotheses; still read-only.
+
+Instances share approved learnings via Smriti/playbooks; task context stays isolated. Capture outcome, Saurav corrections, success/failure, latency, token/model use, risk accuracy, reusable lesson per meaningful task. Convert lessons to memory/playbook/template/routing/test-data/prompt change only with evidence. Measure adaptation with self-evaluation scorecard; promote learning changes after evaluation/shadow success where risk warrants; version and rollback prompts/playbooks/policies.
+
+Guardrails: no silent behavior drift; major autonomy/approval/safety/personality changes need Saurav approval; separate explicit instruction from inference with source/date/confidence; Saurav can view/correct/delete/disable learnings; never store secrets or self-expand permissions; corrections override older learnings immediately; rollback on regression.

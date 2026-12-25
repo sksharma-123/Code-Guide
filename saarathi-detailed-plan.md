@@ -880,3 +880,39 @@ Initial design: this is a shared capability/skill plus deterministic generators,
 ### 17.5 Later-phase items
 
 Skill library and shadow-mode promotion are important later-phase items; shadow mode is initially a policy within self-evaluation. Command palette, dependency/tech-debt hunter beyond Prahari Sonar/Snyk watching, and full environment drift/resource optimizer are nice-to-have later items, not core plan requirements.
+
+---
+
+## 18. Addendum — Every team member must learn and adapt
+
+Added after Saurav's instruction on 25 December 2026: all team members must be smart enough to learn and be adaptive.
+
+Learning is not only Smriti's job. Smriti curates shared memory, but **every member has its own learning loop** in its domain, and Saarathi adapts orchestration itself.
+
+### 18.1 Per-member learning
+
+- **Saarathi:** learns Saurav's working style, language preference, approval patterns, report detail preference, task priorities, routing/model choices, instance scaling, and when to ask vs act.
+- **Saathi:** learns codebase patterns, MIM domain rules, successful fix patterns, review findings, build failures, Saurav's coding preferences, and which approaches caused rework.
+- **Sakshi:** learns flaky scenarios, false-failure patterns, selector/timing issues, useful evidence level, test-data templates, impacted-scenario selection, and speed bottlenecks.
+- **Rachna:** learns Saurav's preferred document/visualisation styles, templates, and simulation patterns — but remains on-demand only.
+- **Prahari:** learns normal vs abnormal signals, flaky jobs, alert thresholds, deduplication, predictive warning accuracy, and which alerts Saurav values.
+- **Dhruv:** learns Harbor/OpenShift configuration patterns, deployment failure modes, environment templates, cleanup rules, and rollback success.
+- **Smriti:** learns what to remember, confidence calibration, preference inference accuracy, stale-memory detection, and context-pack usefulness.
+- **Anvesh:** learns investigation paths, evidence quality, useful sources/logs, and which hypotheses were confirmed or rejected. Remains read-only.
+
+Instances of the same member share approved learnings through Smriti/playbooks, while task-specific context remains isolated to avoid cross-task contamination.
+
+### 18.2 Learning loop
+
+For every meaningful task, capture outcome, Saurav correction/feedback, success/failure, latency, token/model use, risk score accuracy, and reusable lesson. Convert lessons into memory, playbook, template, routing rule, test-data generator, or prompt improvement only when evidence supports it.
+
+Adaptation must be measurable through the self-evaluation scorecard. A learning change is promoted only after evaluation/shadow-mode success where risk warrants it. Prompt/playbook/policy versions record every adaptation and allow rollback.
+
+### 18.3 Guardrails
+
+- No silent behavior drift: major autonomy, approval, safety, or personality changes need Saurav approval.
+- Distinguish explicit Saurav instruction from inferred preference; store source, date, confidence.
+- Saurav can view, correct, delete, or disable learned profile/memory/playbooks in Personalize Settings.
+- Learning must never store secrets/credentials or expand permissions by itself.
+- Corrections override older learnings immediately.
+- If learning makes performance worse, scorecard detects regression and Saarathi rolls back versioned prompt/playbook/policy.
